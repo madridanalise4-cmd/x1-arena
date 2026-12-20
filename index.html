@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>X1 Arena – Amistosos e campeonatos de EA FC 27</title>
+<meta name="description" content="Marque amistosos x1 de EA FC 27 e dispute campeonatos.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#070d0a;--surf:#0e1812;--surf2:#14231a;--line:#1f3527;--tx:#eaf3ec;--mut:#8aa294;--grass:#2ee66b;--gold:#f2c14e;--red:#ff5d5d;color-scheme:dark}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:'Barlow Condensed',Impact,sans-serif;margin:0;line-height:1}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:rgba(7,13,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+header .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.logo{font:800 24px 'Barlow Condensed';letter-spacing:.04em}.logo b{color:var(--grass)}
+nav{display:flex;gap:18px;margin-left:auto;font-size:14px;color:var(--mut)}
+nav a:hover{color:var(--tx)}
+#user{font-size:14px;color:var(--mut)}
+.btn{display:inline-block;border:0;border-radius:4px;padding:10px 18px;font:700 15px Barlow;cursor:pointer;background:var(--grass);color:#04140a}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.btn.gold{background:var(--gold);color:#1a1200}
+.btn:hover{filter:brightness(1.1)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.pitch{background:
+linear-gradient(90deg,transparent calc(50% - 1px),rgba(46,230,107,.18) calc(50% - 1px),rgba(46,230,107,.18) calc(50% + 1px),transparent calc(50% + 1px)),
+radial-gradient(circle at 50% 50%,transparent 90px,rgba(46,230,107,.18) 91px,rgba(46,230,107,.18) 93px,transparent 94px),
+repeating-linear-gradient(90deg,#0a1a10 0 80px,#0c2014 80px 160px)}
+.hero{padding:72px 0 56px;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(52px,11vw,120px);font-weight:800}
+.hero h1 span{display:block;color:var(--grass)}
+.hero p{max-width:46ch;color:var(--mut);font-size:18px;margin:18px 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+h2{font-size:clamp(34px,6vw,52px);font-weight:800}
+.sub{color:var(--mut);margin:6px 0 0}
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:var(--surf);border:1px solid var(--line);border-left:3px solid var(--grass);padding:14px 16px;border-radius:4px}
+.row.me{border-left-color:var(--gold)}
+.who{font:700 22px 'Barlow Condensed'}
+.meta{color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--surf);border:1px solid var(--line);padding:20px;border-radius:4px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:28px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;counter-reset:s}
+.steps div{background:var(--surf);border:1px solid var(--line);padding:18px;border-radius:4px;counter-increment:s}
+.steps div::before{content:counter(s);display:block;font:800 40px 'Barlow Condensed';color:var(--grass)}
+.steps b{display:block;font-size:17px;margin-bottom:4px}
+.steps span{color:var(--mut);font-size:15px}
+.legal{font-size:13px;color:var(--mut);padding:28px 0 40px}
+.warn{background:#2a1a00;border:1px solid var(--gold);color:var(--gold);padding:12px 16px;border-radius:4px;margin:16px 0}
+dialog{background:var(--surf);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:24px;width:min(420px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h3{font-size:30px;margin-bottom:14px}
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+input,select{width:100%;padding:10px;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:4px;font:16px Barlow}
+input[type=checkbox]{width:auto;margin-right:8px}
+.chk{display:flex;align-items:flex-start;color:var(--tx);font-size:14px}
+.acts{display:flex;gap:10px;margin-top:20px;justify-content:flex-end}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--grass);color:#04140a;font-weight:700;padding:10px 18px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+#toast.err{background:var(--red);color:#fff}
+#toast.on{opacity:1}
+@media(max-width:640px){nav a{display:none}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#topo">X1<b>ARENA</b></a>
+<nav><a href="#desafios">Desafios</a><a href="#campeonatos">Campeonatos</a><a href="#como">Como funciona</a></nav>
+<span id="user"></span>
+<button class="btn" id="auth">Entrar com Discord</button>
+</div></header>
+
+<main id="topo">
+<div class="hero pitch"><div class="wrap">
+<h1>Chama pro x1.<span>EA FC 27.</span></h1>
+<p>Marque amistosos, entre em campeonatos e suba no ranking. Resultado confirmado pelos dois jogadores.</p>
+<div class="cta"><button class="btn" data-new>Criar desafio</button><a class="btn ghost" href="#campeonatos">Ver campeonatos</a></div>
+<div id="cfgwarn" class="warn" hidden>Falta configurar o Supabase: edite SUPABASE_URL e SUPABASE_KEY no topo do script do index.html.</div>
+</div></div>
+
+<section id="mine" hidden><div class="wrap">
+<div class="head"><div><h2>Meus jogos</h2><p class="sub">Desafios aceitos que você participa.</p></div></div>
+<div class="list" id="minelist"></div>
+</div></section>
+
+<section id="desafios"><div class="wrap">
+<div class="head"><div><h2>Desafios abertos</h2><p class="sub">Aceite um desafio ou publique o seu.</p></div><button class="btn gold" data-new>Criar desafio</button></div>
+<div class="list" id="lista"></div>
+</div></section>
+
+<section id="campeonatos"><div class="wrap">
+<div class="head"><div><h2>Campeonatos</h2><p class="sub">Inscrição e chaveamento chegam na próxima etapa.</p></div></div>
+<div class="grid" id="torneios"></div>
+</div></section>
+
+<section id="como"><div class="wrap">
+<div class="head"><h2>Como funciona</h2></div>
+<div class="steps">
+<div><b>Entre com Discord</b><span>Informe seu ID da EA e a plataforma no perfil.</span></div>
+<div><b>Crie ou aceite um desafio</b><span>Escolha horário e valor da inscrição.</span></div>
+<div><b>Pague a inscrição</b><span>Pix confirmado pela plataforma antes da partida.</span></div>
+<div><b>Jogue e confirme</b><span>Os dois informam o placar e enviam o print.</span></div>
+<div><b>Receba o prêmio</b><span>Se houver divergência, a moderação analisa os prints.</span></div>
+</div>
+</div></section>
+</main>
+
+<div class="wrap legal">Plataforma independente, sem vínculo com a EA Sports. Somente maiores de 18 anos. Participe com responsabilidade.</div>
+
+<dialog id="dnew"><form method="dialog" id="fnew">
+<h3>Novo desafio</h3>
+<label for="hr">Data e horário</label><input id="hr" type="datetime-local" required>
+<label for="vl">Inscrição</label><select id="vl"><option value="200">R$ 2,00</option><option value="500">R$ 5,00</option><option value="1000">R$ 10,00</option></select>
+<div class="acts"><button class="btn ghost" value="x" formnovalidate>Cancelar</button><button class="btn" value="ok">Publicar desafio</button></div>
+</form></dialog>
+
+<dialog id="dprof"><form method="dialog" id="fprof">
+<h3>Complete seu perfil</h3>
+<label for="gt">Seu ID / gamertag no EA FC</label><input id="gt" required minlength="3" maxlength="24">
+<label for="pl">Plataforma</label><select id="pl"><option>PS5</option><option>Xbox</option><option>PC</option></select>
+<label class="chk"><span><input type="checkbox" id="adult" required></span><span>Tenho 18 anos ou mais e aceito as regras da plataforma.</span></label>
+<div class="acts"><button class="btn" value="ok">Salvar perfil</button></div>
+</form></dialog>
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+// ====== CONFIGURE AQUI (Supabase > Project Settings > API) ======
+var SUPABASE_URL = 'https://fmfvauthwmeaxecrxngy.supabase.co';
+var SUPABASE_KEY = 'sb_publishable_eZfrl5GYhC54DWSksLNdRQ_Y4DtEIFQ';
+// ================================================================
+var $=function(s){return document.querySelector(s)};
+var sb=null,me=null,profile=null,names={};
+function toast(t,err){var e=$('#toast');e.textContent=t;e.className='on'+(err?' err':'');setTimeout(function(){e.className=''},3200)}
+function money(c){return 'R$ '+(c/100).toFixed(2).replace('.',',')}
+function when(d){return new Date(d).toLocaleString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+var STATUS={accepted:'Aguardando pagamento',paid:'Pago, pronto para jogar',played:'Aguardando confirmação',disputed:'Em disputa'};
+
+if(SUPABASE_URL.indexOf('COLE')===0){$('#cfgwarn').hidden=false}
+else{sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);init()}
+
+async function init(){
+ var r=await sb.auth.getSession();setSession(r.data.session);
+ sb.auth.onAuthStateChange(function(_e,s){setSession(s)});
+ sb.channel('x1').on('postgres_changes',{event:'*',schema:'public',table:'x1_challenges'},load).subscribe();
+ load();loadTournaments();
+}
+async function setSession(s){
+ me=s?s.user:null;profile=null;
+ if(me){
+  var p=await sb.from('x1_profiles').select('*').eq('id',me.id).maybeSingle();
+  profile=p.data;
+  if(!profile)$('#dprof').showModal();
+ }
+ $('#auth').textContent=me?'Sair':'Entrar com Discord';
+ $('#user').textContent=profile?profile.gamertag:'';
+ load();
+}
+$('#auth').onclick=async function(){
+ if(!sb)return toast('Configure o Supabase primeiro',true);
+ if(me){await sb.auth.signOut();return}
+ var r=await sb.auth.signInWithOAuth({provider:'discord',options:{redirectTo:location.origin}});
+ if(r.error)toast('Não foi possível entrar: '+r.error.message,true);
+};
+document.querySelectorAll('[data-new]').forEach(function(b){b.onclick=function(){
+ if(!sb)return toast('Configure o Supabase primeiro',true);
+ if(!me)return toast('Entre com Discord para criar um desafio',true);
+ if(!profile)return $('#dprof').showModal();
+ $('#dnew').showModal()}});
+
+$('#fprof').addEventListener('submit',async function(e){
+ if(!e.submitter||e.submitter.value!=='ok')return;
+ var md=me.user_metadata||{};
+ var r=await sb.from('x1_profiles').insert({id:me.id,gamertag:$('#gt').value.trim(),platform:$('#pl').value,discord:md.full_name||md.name||null,adult_confirmed:$('#adult').checked});
+ if(r.error)return toast('Erro ao salvar: '+r.error.message,true);
+ toast('Perfil salvo');setSession((await sb.auth.getSession()).data.session);
+});
+$('#fnew').addEventListener('submit',async function(e){
+ if(!e.submitter||e.submitter.value!=='ok')return;
+ var r=await sb.from('x1_challenges').insert({creator_id:me.id,platform:profile.platform,scheduled_at:new Date($('#hr').value).toISOString(),entry_cents:parseInt($('#vl').value,10)});
+ if(r.error)return toast('Erro ao criar: '+r.error.message,true);
+ toast('Desafio publicado');load();
+});
+
+async function load(){
+ if(!sb)return;
+ var r=await sb.from('x1_challenges').select('*').in('status',['open','accepted','paid','played','disputed']).order('scheduled_at').limit(100);
+ var rows=r.data||[];
+ var ids=[];rows.forEach(function(c){ids.push(c.creator_id);if(c.opponent_id)ids.push(c.opponent_id)});
+ if(ids.length){var p=await sb.from('x1_profiles').select('id,gamertag').in('id',ids);(p.data||[]).forEach(function(x){names[x.id]=x.gamertag})}
+ var l=$('#lista');l.textContent='';
+ var open=rows.filter(function(c){return c.status==='open'});
+ if(!open.length)l.appendChild(mk('p','meta','Nenhum desafio aberto. Crie o primeiro.'));
+ open.forEach(function(c){
+  var mine=me&&c.creator_id===me.id;
+  var row=mk('div','row'+(mine?' me':'')),a=mk('div');
+  a.appendChild(mk('div','who',names[c.creator_id]||'Jogador'));
+  a.appendChild(mk('div','meta',c.platform+' · '+when(c.scheduled_at)+' · inscrição '+money(c.entry_cents)));
+  row.appendChild(a);
+  var b=mk('button','btn'+(mine?' ghost':''),mine?'Cancelar desafio':'Aceitar desafio');
+  b.onclick=async function(){
+   if(!me)return toast('Entre com Discord primeiro',true);
+   if(!profile)return $('#dprof').showModal();
+   b.disabled=true;
+   var x=await sb.rpc(mine?'x1_cancel_challenge':'x1_accept_challenge',{p_id:c.id});
+   if(x.error){b.disabled=false;return toast(x.error.message,true)}
+   toast(mine?'Desafio cancelado':'Desafio aceito. O próximo passo é o pagamento da inscrição.');load();
+  };
+  row.appendChild(b);l.appendChild(row);
+ });
+ var m=$('#minelist');m.textContent='';
+ var my=me?rows.filter(function(c){return c.status!=='open'&&(c.creator_id===me.id||c.opponent_id===me.id)}):[];
+ $('#mine').hidden=!my.length;
+ my.forEach(function(c){
+  var row=mk('div','row me'),a=mk('div');
+  var other=c.creator_id===me.id?c.opponent_id:c.creator_id;
+  a.appendChild(mk('div','who','x1 contra '+(names[other]||'adversário')));
+  a.appendChild(mk('div','meta',c.platform+' · '+when(c.scheduled_at)+' · '+money(c.entry_cents)));
+  row.appendChild(a);row.appendChild(mk('span','meta',STATUS[c.status]||c.status));m.appendChild(row);
+ });
+}
+async function loadTournaments(){
+ var r=await sb.from('x1_tournaments').select('*').in('status',['open','running']).order('starts_at');
+ var g=$('#torneios');g.textContent='';
+ if(!(r.data||[]).length)g.appendChild(mk('p','meta','Nenhum campeonato aberto por enquanto.'));
+ (r.data||[]).forEach(function(t){
+  var c=mk('div','card');c.appendChild(mk('h3','',t.name));
+  c.appendChild(mk('div','meta',(t.format==='knockout'?'Mata-mata':'Grupos + mata-mata')+' · '+t.max_players+' vagas · '+when(t.starts_at)));
+  c.appendChild(mk('div','meta','Inscrição '+money(t.entry_cents)));
+  var b=mk('button','btn ghost','Inscrições em breve');b.disabled=true;c.appendChild(b);g.appendChild(c);
+ });
+}
+</script>
+</body>
+</html>
