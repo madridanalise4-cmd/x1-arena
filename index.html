@@ -64,13 +64,18 @@ input[type=checkbox]{width:auto;margin-right:8px}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--grass);color:#04140a;font-weight:700;padding:10px 18px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
 #toast.err{background:var(--red);color:#fff}
 #toast.on{opacity:1}
+.sec{font-size:28px;margin:30px 0 12px}
+.ar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ar input{width:auto;min-width:0}.ar input.sc{width:64px;text-align:center}
+.pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-items:end}
+.badge{font-size:.5em;color:var(--gold);vertical-align:middle}
 @media(max-width:640px){nav a{display:none}.row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <a class="logo" href="#topo">X1<b>ARENA</b></a>
-<nav><a href="#desafios">Desafios</a><a href="#campeonatos">Campeonatos</a><a href="#como">Como funciona</a></nav>
+<nav><a href="#desafios">Desafios</a><a href="#campeonatos">Campeonatos</a><a href="#como">Como funciona</a><a href="#painel" id="navpainel" hidden>Painel</a></nav>
 <span id="user"></span>
 <button class="btn" id="auth">Entrar com Discord</button>
 </div></header>
@@ -91,6 +96,31 @@ input[type=checkbox]{width:auto;margin-right:8px}
 <section id="desafios"><div class="wrap">
 <div class="head"><div><h2>Desafios abertos</h2><p class="sub">Aceite um desafio ou publique o seu.</p></div><button class="btn gold" data-new>Criar desafio</button></div>
 <div class="list" id="lista"></div>
+</div></section>
+
+<section id="painel" hidden><div class="wrap">
+<div class="head"><div><h2>Painel <span class="badge" id="rolebadge"></span></h2><p class="sub" id="rolesub"></p></div></div>
+<h3 class="sec">Liberar amistosos</h3><div class="list" id="pa"></div>
+<h3 class="sec">Publicar resultado</h3><div class="list" id="pr"></div>
+<h3 class="sec">Criar campeonato</h3>
+<form id="ftor" class="card"><div class="pf">
+<div><label for="tn">Nome</label><input id="tn" required minlength="3" maxlength="40"></div>
+<div><label for="tf">Formato</label><select id="tf"><option value="knockout">Mata-mata</option><option value="groups_knockout">Grupos + mata-mata</option></select></div>
+<div><label for="tm">Vagas</label><select id="tm"><option>8</option><option selected>16</option><option>32</option></select></div>
+<div><label for="te">Inscrição</label><select id="te"><option value="200">R$ 2,00</option><option value="500">R$ 5,00</option><option value="1000">R$ 10,00</option></select></div>
+<div><label for="ts">Início</label><input id="ts" type="datetime-local" required></div>
+</div><div><button class="btn gold">Criar campeonato</button></div></form>
+<div id="ownerbox" hidden>
+<h3 class="sec">Administradores</h3><div class="list" id="padm"></div>
+<form id="fadm" class="ar" style="margin-top:12px"><input id="admtag" placeholder="ID do jogador" required maxlength="24"><button class="btn">Adicionar admin</button></form>
+<h3 class="sec">Banir jogador</h3>
+<form id="fban" class="ar"><input id="bantag" placeholder="ID do jogador" required maxlength="24"><button class="btn ghost" value="1">Banir</button><button class="btn ghost" value="0">Reativar</button></form>
+</div>
+</div></section>
+
+<section id="resultados"><div class="wrap">
+<div class="head"><div><h2>Últimos resultados</h2></div></div>
+<div class="list" id="reslist"></div>
 </div></section>
 
 <section id="campeonatos"><div class="wrap">
@@ -135,7 +165,7 @@ var SUPABASE_URL = 'https://fmfvauthwmeaxecrxngy.supabase.co';
 var SUPABASE_KEY = 'sb_publishable_eZfrl5GYhC54DWSksLNdRQ_Y4DtEIFQ';
 // ================================================================
 var $=function(s){return document.querySelector(s)};
-var sb=null,me=null,profile=null,names={};
+var sb=null,me=null,profile=null,role=null,names={};
 function toast(t,err){var e=$('#toast');e.textContent=t;e.className='on'+(err?' err':'');setTimeout(function(){e.className=''},3200)}
 function money(c){return 'R$ '+(c/100).toFixed(2).replace('.',',')}
 function when(d){return new Date(d).toLocaleString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
@@ -152,10 +182,11 @@ async function init(){
  load();loadTournaments();
 }
 async function setSession(s){
- me=s?s.user:null;profile=null;
+ me=s?s.user:null;profile=null;role=null;
  if(me){
   var p=await sb.from('x1_profiles').select('*').eq('id',me.id).maybeSingle();
   profile=p.data;
+  var rr=await sb.rpc('x1_my_role');role=rr.error?null:rr.data;
   if(!profile)$('#dprof').showModal();
  }
  $('#auth').textContent=me?'Sair':'Entrar com Discord';
@@ -224,7 +255,111 @@ async function load(){
   a.appendChild(mk('div','meta',c.platform+' · '+when(c.scheduled_at)+' · '+money(c.entry_cents)));
   row.appendChild(a);row.appendChild(mk('span','meta',STATUS[c.status]||c.status));m.appendChild(row);
  });
+ renderPanel(rows);loadResults();
 }
+async function fetchNames(ids){
+ var need=ids.filter(function(i){return i&&!names[i]});
+ if(!need.length)return;
+ var p=await sb.from('x1_profiles').select('id,gamertag').in('id',need);
+ (p.data||[]).forEach(function(x){names[x.id]=x.gamertag});
+}
+async function act(fn,args,ok){
+ var x=await sb.rpc(fn,args);
+ if(x.error){toast(x.error.message,true);return null}
+ toast(ok);load();return x;
+}
+function nm(id){return names[id]||'Jogador'}
+function renderPanel(rows){
+ $('#painel').hidden=!role;$('#navpainel').hidden=!role;
+ if(!role)return;
+ var owner=role==='owner';
+ $('#rolebadge').textContent=owner?'· Admin principal':'· Admin';
+ $('#rolesub').textContent=owner?'Você controla tudo, incluindo a equipe de admins.':'Você pode liberar amistosos, publicar resultados e criar campeonatos.';
+ var pa=$('#pa');pa.textContent='';
+ var acc=rows.filter(function(c){return c.status==='accepted'});
+ if(!acc.length)pa.appendChild(mk('p','meta','Nenhum amistoso aguardando liberação.'));
+ acc.forEach(function(c){
+  var row=mk('div','row'),a=mk('div');
+  a.appendChild(mk('div','who',nm(c.creator_id)+' x '+nm(c.opponent_id)));
+  a.appendChild(mk('div','meta',c.platform+' · '+when(c.scheduled_at)+' · inscrição '+money(c.entry_cents)+' cada'));
+  row.appendChild(a);
+  var b=mk('button','btn','Confirmar Pix e liberar');
+  b.onclick=function(){b.disabled=true;act('x1_release_challenge',{p_id:c.id},'Amistoso liberado').then(function(r){if(!r)b.disabled=false})};
+  row.appendChild(b);pa.appendChild(row);
+ });
+ var pr=$('#pr');pr.textContent='';
+ var pl=rows.filter(function(c){return c.status==='paid'||c.status==='played'||c.status==='disputed'});
+ if(!pl.length)pr.appendChild(mk('p','meta','Nenhum jogo aguardando resultado.'));
+ pl.forEach(function(c){
+  var row=mk('div','row'),a=mk('div');
+  a.appendChild(mk('div','who',nm(c.creator_id)+' x '+nm(c.opponent_id)));
+  a.appendChild(mk('div','meta',when(c.scheduled_at)+' · '+(STATUS[c.status]||c.status)));
+  row.appendChild(a);
+  var f=mk('div','ar');
+  var i1=mk('input','sc');i1.type='number';i1.min=0;i1.max=99;i1.placeholder='0';i1.setAttribute('aria-label','Gols de '+nm(c.creator_id));
+  var i2=mk('input','sc');i2.type='number';i2.min=0;i2.max=99;i2.placeholder='0';i2.setAttribute('aria-label','Gols de '+nm(c.opponent_id));
+  var b=mk('button','btn','Publicar');
+  b.onclick=function(){
+   if(i1.value===''||i2.value==='')return toast('Informe os dois placares',true);
+   b.disabled=true;
+   act('x1_publish_result',{p_id:c.id,p_creator:parseInt(i1.value,10),p_opponent:parseInt(i2.value,10)},'Resultado publicado').then(function(r){if(!r)b.disabled=false});
+  };
+  f.appendChild(i1);f.appendChild(mk('span','meta','x'));f.appendChild(i2);f.appendChild(b);
+  row.appendChild(f);pr.appendChild(row);
+ });
+ $('#ownerbox').hidden=!owner;
+ if(owner)loadAdmins();
+}
+async function loadAdmins(){
+ var r=await sb.rpc('x1_list_admins');
+ var l=$('#padm');l.textContent='';
+ if(r.error)return l.appendChild(mk('p','meta',r.error.message));
+ (r.data||[]).forEach(function(a){
+  var row=mk('div','row'+(a.role==='owner'?' me':'')),d=mk('div');
+  d.appendChild(mk('div','who',a.gamertag));
+  d.appendChild(mk('div','meta',a.role==='owner'?'Admin principal':'Admin'));
+  row.appendChild(d);
+  if(a.role==='admin'){
+   var b=mk('button','btn ghost','Remover');
+   b.onclick=async function(){var x=await sb.rpc('x1_remove_admin',{p_user:a.user_id});if(x.error)return toast(x.error.message,true);toast('Admin removido');loadAdmins()};
+   row.appendChild(b);
+  }
+  l.appendChild(row);
+ });
+}
+async function loadResults(){
+ var r=await sb.from('x1_challenges').select('*').eq('status','done').order('finished_at',{ascending:false}).limit(8);
+ var rows=r.data||[],ids=[];
+ rows.forEach(function(c){ids.push(c.creator_id,c.opponent_id)});
+ await fetchNames(ids);
+ var l=$('#reslist');l.textContent='';
+ if(!rows.length)l.appendChild(mk('p','meta','Ainda não há resultados publicados.'));
+ rows.forEach(function(c){
+  var row=mk('div','row'),d=mk('div');
+  d.appendChild(mk('div','who',nm(c.creator_id)+' '+c.creator_score+' x '+c.opponent_score+' '+nm(c.opponent_id)));
+  d.appendChild(mk('div','meta',c.winner_id?'Vencedor: '+nm(c.winner_id):'Empate'));
+  row.appendChild(d);l.appendChild(row);
+ });
+}
+$('#ftor').addEventListener('submit',async function(e){
+ e.preventDefault();
+ var x=await sb.rpc('x1_create_tournament',{p_name:$('#tn').value,p_format:$('#tf').value,p_max:parseInt($('#tm').value,10),p_entry:parseInt($('#te').value,10),p_starts:new Date($('#ts').value).toISOString()});
+ if(x.error)return toast(x.error.message,true);
+ toast('Campeonato criado');$('#ftor').reset();loadTournaments();
+});
+$('#fadm').addEventListener('submit',async function(e){
+ e.preventDefault();
+ var x=await sb.rpc('x1_add_admin_by_tag',{p_tag:$('#admtag').value});
+ if(x.error)return toast(x.error.message,true);
+ toast('Admin adicionado');$('#fadm').reset();loadAdmins();
+});
+$('#fban').addEventListener('submit',async function(e){
+ e.preventDefault();
+ var ban=e.submitter&&e.submitter.value==='1';
+ var x=await sb.rpc('x1_set_banned_by_tag',{p_tag:$('#bantag').value,p_banned:ban});
+ if(x.error)return toast(x.error.message,true);
+ toast(ban?'Jogador banido':'Jogador reativado');$('#fban').reset();
+});
 async function loadTournaments(){
  var r=await sb.from('x1_tournaments').select('*').in('status',['open','running']).order('starts_at');
  var g=$('#torneios');g.textContent='';
