@@ -20,10 +20,11 @@ header .wrap{display:flex;align-items:center;gap:14px;height:58px}
 .logo{font:800 24px 'Barlow Condensed';letter-spacing:.04em}.logo b{color:var(--grass)}
 nav{display:flex;gap:18px;margin-left:auto;font-size:14px;color:var(--mut)}
 nav a:hover{color:var(--tx)}
-#user{font-size:14px;color:var(--mut)}
+#user{background:none;border:0;color:var(--gold);font:600 14px Barlow;cursor:pointer;padding:4px}
 .btn{display:inline-block;border:0;border-radius:4px;padding:10px 18px;font:700 15px Barlow;cursor:pointer;background:var(--grass);color:#04140a}
 .btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--line)}
 .btn.gold{background:var(--gold);color:#1a1200}
+.btn.sm{padding:6px 12px;font-size:14px}
 .btn:hover{filter:brightness(1.1)}.btn:disabled{opacity:.5;cursor:not-allowed}
 .pitch{background:
 linear-gradient(90deg,transparent calc(50% - 1px),rgba(46,230,107,.18) calc(50% - 1px),rgba(46,230,107,.18) calc(50% + 1px),transparent calc(50% + 1px)),
@@ -53,7 +54,12 @@ h2{font-size:clamp(34px,6vw,52px);font-weight:800}
 .steps span{color:var(--mut);font-size:15px}
 .legal{font-size:13px;color:var(--mut);padding:28px 0 40px}
 .warn{background:#2a1a00;border:1px solid var(--gold);color:var(--gold);padding:12px 16px;border-radius:4px;margin:16px 0}
-dialog{background:var(--surf);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:24px;width:min(420px,92vw)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:420px}
+th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600;font-size:13px}
+td.pos{font:800 22px 'Barlow Condensed';color:var(--gold);width:48px}
+dialog{background:var(--surf);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:24px;width:min(460px,92vw);max-height:90vh;overflow:auto}
 dialog::backdrop{background:rgba(0,0,0,.7)}
 dialog h3{font-size:30px;margin-bottom:14px}
 label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
@@ -61,22 +67,26 @@ input,select{width:100%;padding:10px;background:var(--bg);color:var(--tx);border
 input[type=checkbox]{width:auto;margin-right:8px}
 .chk{display:flex;align-items:flex-start;color:var(--tx);font-size:14px}
 .acts{display:flex;gap:10px;margin-top:20px;justify-content:flex-end}
-#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--grass);color:#04140a;font-weight:700;padding:10px 18px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+.copy{word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px;font:13px/1.4 monospace;user-select:all}
+.big{font:800 40px 'Barlow Condensed';color:var(--grass)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--grass);color:#04140a;font-weight:700;padding:10px 18px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:20}
 #toast.err{background:var(--red);color:#fff}
 #toast.on{opacity:1}
 .sec{font-size:28px;margin:30px 0 12px}
 .ar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .ar input{width:auto;min-width:0}.ar input.sc{width:64px;text-align:center}
-.pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-items:end}
+.pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}
 .badge{font-size:.5em;color:var(--gold);vertical-align:middle}
+.rnd{margin:14px 0 6px;font:700 20px 'Barlow Condensed';color:var(--grass)}
+.mt{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 12px;margin-bottom:6px;font-size:15px}
 @media(max-width:640px){nav a{display:none}.row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <a class="logo" href="#topo">X1<b>ARENA</b></a>
-<nav><a href="#desafios">Desafios</a><a href="#campeonatos">Campeonatos</a><a href="#como">Como funciona</a><a href="#painel" id="navpainel" hidden>Painel</a></nav>
-<span id="user"></span>
+<nav><a href="#desafios">Desafios</a><a href="#campeonatos">Campeonatos</a><a href="#ranking">Ranking</a><a href="#como">Como funciona</a><a href="#painel" id="navpainel" hidden>Painel</a></nav>
+<button id="user" hidden></button>
 <button class="btn" id="auth">Entrar com Discord</button>
 </div></header>
 
@@ -85,32 +95,35 @@ input[type=checkbox]{width:auto;margin-right:8px}
 <h1>Chama pro x1.<span>EA FC 27.</span></h1>
 <p>Marque amistosos, entre em campeonatos e suba no ranking. Resultado confirmado pelos dois jogadores.</p>
 <div class="cta"><button class="btn" data-new>Criar desafio</button><a class="btn ghost" href="#campeonatos">Ver campeonatos</a></div>
-<div id="cfgwarn" class="warn" hidden>Falta configurar o Supabase: edite SUPABASE_URL e SUPABASE_KEY no topo do script do index.html.</div>
+<div id="cfgwarn" class="warn" hidden>Falta configurar o Supabase: edite SUPABASE_URL e SUPABASE_KEY no script do index.html.</div>
 </div></div>
 
 <section id="mine" hidden><div class="wrap">
-<div class="head"><div><h2>Meus jogos</h2><p class="sub">Desafios aceitos que você participa.</p></div></div>
+<div class="head"><div><h2>Meus jogos</h2><p class="sub">Pague a inscrição, jogue e informe o placar com o print.</p></div></div>
 <div class="list" id="minelist"></div>
-</div></section>
-
-<section id="desafios"><div class="wrap">
-<div class="head"><div><h2>Desafios abertos</h2><p class="sub">Aceite um desafio ou publique o seu.</p></div><button class="btn gold" data-new>Criar desafio</button></div>
-<div class="list" id="lista"></div>
 </div></section>
 
 <section id="painel" hidden><div class="wrap">
 <div class="head"><div><h2>Painel <span class="badge" id="rolebadge"></span></h2><p class="sub" id="rolesub"></p></div></div>
-<h3 class="sec">Liberar amistosos</h3><div class="list" id="pa"></div>
-<h3 class="sec">Publicar resultado</h3><div class="list" id="pr"></div>
-<h3 class="sec">Criar campeonato</h3>
-<form id="ftor" class="card"><div class="pf">
+<h3 class="sec">Pagamentos a confirmar</h3><div class="list" id="pa"></div>
+<h3 class="sec">Resultados dos amistosos</h3><div class="list" id="pr"></div>
+<h3 class="sec">Partidas de campeonato</h3><div class="list" id="pm"></div>
+<h3 class="sec">Campeonatos</h3><div class="list" id="ptor"></div>
+<form id="ftor" class="card" style="margin-top:12px"><div class="pf">
 <div><label for="tn">Nome</label><input id="tn" required minlength="3" maxlength="40"></div>
-<div><label for="tf">Formato</label><select id="tf"><option value="knockout">Mata-mata</option><option value="groups_knockout">Grupos + mata-mata</option></select></div>
 <div><label for="tm">Vagas</label><select id="tm"><option>8</option><option selected>16</option><option>32</option></select></div>
 <div><label for="te">Inscrição</label><select id="te"><option value="200">R$ 2,00</option><option value="500">R$ 5,00</option><option value="1000">R$ 10,00</option></select></div>
 <div><label for="ts">Início</label><input id="ts" type="datetime-local" required></div>
-</div><div><button class="btn gold">Criar campeonato</button></div></form>
+</div><div><button class="btn gold">Criar campeonato (mata-mata)</button></div></form>
 <div id="ownerbox" hidden>
+<h3 class="sec">Pix e taxa</h3>
+<form id="fcfg" class="card"><div class="pf">
+<div><label for="cpk">Chave Pix que recebe</label><input id="cpk" required maxlength="77"></div>
+<div><label for="cpn">Nome do recebedor</label><input id="cpn" required maxlength="25"></div>
+<div><label for="cpc">Cidade</label><input id="cpc" required maxlength="15"></div>
+<div><label for="cfe">Taxa da plataforma (%)</label><input id="cfe" type="number" min="0" max="50" required></div>
+</div><div><button class="btn">Salvar configurações</button></div></form>
+<h3 class="sec">Prêmios a pagar</h3><div class="list" id="powed"></div>
 <h3 class="sec">Administradores</h3><div class="list" id="padm"></div>
 <form id="fadm" class="ar" style="margin-top:12px"><input id="admtag" placeholder="ID do jogador" required maxlength="24"><button class="btn">Adicionar admin</button></form>
 <h3 class="sec">Banir jogador</h3>
@@ -118,14 +131,24 @@ input[type=checkbox]{width:auto;margin-right:8px}
 </div>
 </div></section>
 
+<section id="desafios"><div class="wrap">
+<div class="head"><div><h2>Desafios abertos</h2><p class="sub">Aceite um desafio ou publique o seu.</p></div><button class="btn gold" data-new>Criar desafio</button></div>
+<div class="list" id="lista"></div>
+</div></section>
+
 <section id="resultados"><div class="wrap">
-<div class="head"><div><h2>Últimos resultados</h2></div></div>
+<div class="head"><h2>Últimos resultados</h2></div>
 <div class="list" id="reslist"></div>
 </div></section>
 
 <section id="campeonatos"><div class="wrap">
-<div class="head"><div><h2>Campeonatos</h2><p class="sub">Inscrição e chaveamento chegam na próxima etapa.</p></div></div>
+<div class="head"><div><h2>Campeonatos</h2><p class="sub">Mata-mata. Inscrição paga por Pix e confirmada por um admin.</p></div></div>
 <div class="grid" id="torneios"></div>
+</div></section>
+
+<section id="ranking"><div class="wrap">
+<div class="head"><div><h2>Ranking</h2><p class="sub">Amistosos dos últimos 30 dias.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th></th><th>Jogador</th><th>Plataforma</th><th>Jogos</th><th>Vitórias</th></tr></thead><tbody id="rank"></tbody></table></div>
 </div></section>
 
 <section id="como"><div class="wrap">
@@ -133,9 +156,9 @@ input[type=checkbox]{width:auto;margin-right:8px}
 <div class="steps">
 <div><b>Entre com Discord</b><span>Informe seu ID da EA e a plataforma no perfil.</span></div>
 <div><b>Crie ou aceite um desafio</b><span>Escolha horário e valor da inscrição.</span></div>
-<div><b>Pague a inscrição</b><span>Pix confirmado pela plataforma antes da partida.</span></div>
-<div><b>Jogue e confirme</b><span>Os dois informam o placar e enviam o print.</span></div>
-<div><b>Receba o prêmio</b><span>Se houver divergência, a moderação analisa os prints.</span></div>
+<div><b>Pague por Pix</b><span>Copie o Pix, pague e clique em Já paguei. Um admin confirma.</span></div>
+<div><b>Jogue e informe o placar</b><span>Os dois enviam o placar e o print. Se baterem, o resultado sai na hora.</span></div>
+<div><b>Receba o prêmio</b><span>Cadastre sua chave Pix em seu nome. Se houver divergência, a moderação decide.</span></div>
 </div>
 </div></section>
 </main>
@@ -156,41 +179,106 @@ input[type=checkbox]{width:auto;margin-right:8px}
 <label class="chk"><span><input type="checkbox" id="adult" required></span><span>Tenho 18 anos ou mais e aceito as regras da plataforma.</span></label>
 <div class="acts"><button class="btn" value="ok">Salvar perfil</button></div>
 </form></dialog>
+
+<dialog id="dpay"><h3>Pagar inscrição</h3>
+<div class="big" id="pamt"></div>
+<label>Chave Pix</label><div class="copy" id="pkey"></div>
+<label>Recebedor</label><div id="pnm"></div>
+<label>Pix copia e cola (já com o valor)</label><div class="copy" id="pcode"></div>
+<p class="meta">Pague no app do seu banco e depois clique em Já paguei. Um admin confere e libera. Use uma conta em seu nome.</p>
+<div class="acts"><button class="btn ghost" id="pcopy">Copiar copia e cola</button><button class="btn ghost" id="pclose">Fechar</button><button class="btn" id="pdone">Já paguei</button></div>
+</dialog>
+
+<dialog id="dres"><form id="fres">
+<h3>Informar resultado</h3><p class="meta" id="resinfo"></p>
+<label for="rme">Seus gols</label><input id="rme" type="number" min="0" max="99" required>
+<label for="rop">Gols do adversário</label><input id="rop" type="number" min="0" max="99" required>
+<label for="rfile">Print do placar final</label><input id="rfile" type="file" accept="image/*" required>
+<div class="acts"><button class="btn ghost" type="button" id="rcancel">Cancelar</button><button class="btn" id="rok">Enviar resultado</button></div>
+</form></dialog>
+
+<dialog id="dbr"><h3 id="brt"></h3><div id="brb"></div><div class="acts"><button class="btn ghost" id="brx">Fechar</button></div></dialog>
+
+<dialog id="dme"><h3>Minha conta</h3>
+<label>Saldo de prêmios a receber</label><div class="big" id="mebal">R$ 0,00</div>
+<label for="mepix">Minha chave Pix (para receber prêmios, em seu nome)</label><input id="mepix" maxlength="77">
+<div class="acts"><button class="btn ghost" id="mex">Fechar</button><button class="btn" id="mesave">Salvar chave</button></div>
+</dialog>
 <div id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-// ====== CONFIGURE AQUI (Supabase > Project Settings > API) ======
 var SUPABASE_URL = 'https://fmfvauthwmeaxecrxngy.supabase.co';
 var SUPABASE_KEY = 'sb_publishable_eZfrl5GYhC54DWSksLNdRQ_Y4DtEIFQ';
-// ================================================================
+
 var $=function(s){return document.querySelector(s)};
-var sb=null,me=null,profile=null,role=null,names={};
-function toast(t,err){var e=$('#toast');e.textContent=t;e.className='on'+(err?' err':'');setTimeout(function(){e.className=''},3200)}
+var sb=null,me=null,profile=null,role=null,names={},cfg={},pays={},myrep={},tours=[],entries=[],balance=0;
+function toast(t,err){var e=$('#toast');e.textContent=t;e.className='on'+(err?' err':'');setTimeout(function(){e.className=''},3600)}
 function money(c){return 'R$ '+(c/100).toFixed(2).replace('.',',')}
 function when(d){return new Date(d).toLocaleString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
 function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
-var STATUS={accepted:'Aguardando pagamento',paid:'Pago, pronto para jogar',played:'Aguardando confirmação',disputed:'Em disputa'};
+function nm(id){return names[id]||'Jogador'}
+function rname(r,t){return r===t?'Final':r===t-1?'Semifinal':r===t-2?'Quartas de final':'Rodada '+r}
+var STATUS={accepted:'Aguardando pagamentos',paid:'Pago, pronto para jogar',played:'Aguardando o placar do adversário',disputed:'Placares diferentes: um admin vai decidir'};
+async function fetchNames(ids){
+ var need=ids.filter(function(i,k){return i&&!names[i]&&ids.indexOf(i)===k});
+ if(!need.length)return;
+ var p=await sb.from('x1_profiles').select('id,gamertag').in('id',need);
+ (p.data||[]).forEach(function(x){names[x.id]=x.gamertag});
+}
+async function act(fn,args,ok){
+ var x=await sb.rpc(fn,args);
+ if(x.error){toast(x.error.message,true);return null}
+ toast(ok);load();return x;
+}
 
+/* ===== Pix copia e cola ===== */
+function tlv(i,v){return i+('0'+v.length).slice(-2)+v}
+function clean(s,n){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase().slice(0,n)}
+function crc16(s){var c=0xFFFF;for(var i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(var j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xFFFF}return ('000'+c.toString(16).toUpperCase()).slice(-4)}
+function brcode(key,name,city,cents,txid){
+ var mai=tlv('00','br.gov.bcb.pix')+tlv('01',key);
+ var p=tlv('00','01')+tlv('26',mai)+tlv('52','0000')+tlv('53','986')+tlv('54',(cents/100).toFixed(2))+tlv('58','BR')+tlv('59',clean(name,25)||'X1 ARENA')+tlv('60',clean(city,15)||'SAO LUIS')+tlv('62',tlv('05',txid))+'6304';
+ return p+crc16(p);
+}
+var payCtx=null;
+function openPay(kind,ref,cents){
+ if(!cfg.pix_key)return toast('O admin ainda não configurou a chave Pix',true);
+ var txid='X1'+ref.replace(/-/g,'').slice(0,12)+me.id.replace(/-/g,'').slice(0,6);
+ payCtx={kind:kind,ref:ref};
+ $('#pamt').textContent=money(cents);$('#pkey').textContent=cfg.pix_key;$('#pnm').textContent=cfg.pix_name||'';
+ $('#pcode').textContent=brcode(cfg.pix_key,cfg.pix_name,cfg.pix_city,cents,txid);
+ $('#dpay').showModal();
+}
+$('#pcopy').onclick=function(){navigator.clipboard.writeText($('#pcode').textContent).then(function(){toast('Copiado')},function(){toast('Selecione e copie manualmente',true)})};
+$('#pclose').onclick=function(){$('#dpay').close()};
+$('#pdone').onclick=async function(){
+ var b=$('#pdone');b.disabled=true;
+ var x=await sb.rpc('x1_report_payment',{p_kind:payCtx.kind,p_ref:payCtx.ref});
+ b.disabled=false;
+ if(x.error)return toast(x.error.message,true);
+ $('#dpay').close();toast('Pagamento informado. Aguarde a confirmação de um admin.');load();
+};
+
+/* ===== Início ===== */
 if(SUPABASE_URL.indexOf('COLE')===0){$('#cfgwarn').hidden=false}
 else{sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);init()}
-
 async function init(){
- var r=await sb.auth.getSession();setSession(r.data.session);
+ var r=await sb.auth.getSession();await setSession(r.data.session);
  sb.auth.onAuthStateChange(function(_e,s){setSession(s)});
  sb.channel('x1').on('postgres_changes',{event:'*',schema:'public',table:'x1_challenges'},load).subscribe();
- load();loadTournaments();
 }
 async function setSession(s){
- me=s?s.user:null;profile=null;role=null;
+ me=s?s.user:null;profile=null;role=null;cfg={};
  if(me){
   var p=await sb.from('x1_profiles').select('*').eq('id',me.id).maybeSingle();
   profile=p.data;
   var rr=await sb.rpc('x1_my_role');role=rr.error?null:rr.data;
+  var c=await sb.from('x1_settings').select('*');(c.data||[]).forEach(function(x){cfg[x.key]=x.value});
   if(!profile)$('#dprof').showModal();
  }
  $('#auth').textContent=me?'Sair':'Entrar com Discord';
- $('#user').textContent=profile?profile.gamertag:'';
+ $('#user').hidden=!profile;
  load();
 }
 $('#auth').onclick=async function(){
@@ -204,12 +292,11 @@ document.querySelectorAll('[data-new]').forEach(function(b){b.onclick=function()
  if(!me)return toast('Entre com Discord para criar um desafio',true);
  if(!profile)return $('#dprof').showModal();
  $('#dnew').showModal()}});
-
 $('#fprof').addEventListener('submit',async function(e){
  if(!e.submitter||e.submitter.value!=='ok')return;
  var md=me.user_metadata||{};
  var r=await sb.from('x1_profiles').insert({id:me.id,gamertag:$('#gt').value.trim(),platform:$('#pl').value,discord:md.full_name||md.name||null,adult_confirmed:$('#adult').checked});
- if(r.error)return toast('Erro ao salvar: '+r.error.message,true);
+ if(r.error)return toast(r.error.code==='23505'?'Esse ID já está em uso':'Erro ao salvar: '+r.error.message,true);
  toast('Perfil salvo');setSession((await sb.auth.getSession()).data.session);
 });
 $('#fnew').addEventListener('submit',async function(e){
@@ -219,19 +306,71 @@ $('#fnew').addEventListener('submit',async function(e){
  toast('Desafio publicado');load();
 });
 
+/* ===== Conta e saldo ===== */
+async function loadBalance(){
+ balance=0;
+ if(me){var b=await sb.from('x1_balances').select('balance_cents').eq('user_id',me.id).maybeSingle();balance=b.data?b.data.balance_cents:0}
+ $('#user').textContent=profile?profile.gamertag+(balance>0?' · '+money(balance):''):'';
+}
+$('#user').onclick=function(){$('#mebal').textContent=money(balance);$('#mepix').value=profile.pix_key||'';$('#dme').showModal()};
+$('#mex').onclick=function(){$('#dme').close()};
+$('#mesave').onclick=async function(){
+ var r=await sb.from('x1_profiles').update({pix_key:$('#mepix').value.trim()||null}).eq('id',me.id);
+ if(r.error)return toast(r.error.message,true);
+ profile.pix_key=$('#mepix').value.trim();toast('Chave salva');$('#dme').close();
+};
+
+/* ===== Resultado enviado pelo jogador ===== */
+var resCtx=null;
+function shrink(file){return new Promise(function(res,rej){
+ var img=new Image();
+ img.onload=function(){var s=Math.min(1,1280/Math.max(img.width,img.height)),c=document.createElement('canvas');
+  c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  c.toBlob(function(b){b?res(b):rej(new Error('Imagem inválida'))},'image/jpeg',0.72)};
+ img.onerror=function(){rej(new Error('Imagem inválida'))};img.src=URL.createObjectURL(file)})}
+function openRes(c,other){resCtx=c;$('#resinfo').textContent='x1 contra '+nm(other)+' · '+when(c.scheduled_at);$('#fres').reset();$('#dres').showModal()}
+$('#rcancel').onclick=function(){$('#dres').close()};
+$('#fres').addEventListener('submit',async function(e){
+ e.preventDefault();var b=$('#rok');b.disabled=true;
+ try{
+  var blob=await shrink($('#rfile').files[0]);
+  var path=me.id+'/'+resCtx.id+'-'+Date.now()+'.jpg';
+  var up=await sb.storage.from('provas').upload(path,blob,{contentType:'image/jpeg'});
+  if(up.error)throw up.error;
+  var x=await sb.rpc('x1_report_result',{p_id:resCtx.id,p_my:parseInt($('#rme').value,10),p_opp:parseInt($('#rop').value,10),p_proof:path});
+  if(x.error)throw x.error;
+  $('#dres').close();toast('Resultado enviado');load();
+ }catch(err){toast(err.message||'Erro ao enviar',true)}
+ b.disabled=false;
+});
+
+/* ===== Listas principais ===== */
 async function load(){
  if(!sb)return;
  var r=await sb.from('x1_challenges').select('*').in('status',['open','accepted','paid','played','disputed']).order('scheduled_at').limit(100);
- var rows=r.data||[];
- var ids=[];rows.forEach(function(c){ids.push(c.creator_id);if(c.opponent_id)ids.push(c.opponent_id)});
- if(ids.length){var p=await sb.from('x1_profiles').select('id,gamertag').in('id',ids);(p.data||[]).forEach(function(x){names[x.id]=x.gamertag})}
+ var rows=r.data||[],ids=[];
+ rows.forEach(function(c){ids.push(c.creator_id);if(c.opponent_id)ids.push(c.opponent_id)});
+ await fetchNames(ids);
+ pays={};myrep={};
+ if(me){
+  var p=await sb.from('x1_payments').select('*').eq('user_id',me.id);
+  (p.data||[]).forEach(function(x){pays[x.kind+':'+x.ref_id]=x.status});
+  var q=await sb.from('x1_match_reports').select('challenge_id').eq('reporter_id',me.id);
+  (q.data||[]).forEach(function(x){myrep[x.challenge_id]=1});
+ }
+ renderOpen(rows);renderMine(rows);
+ await loadTournaments();
+ await renderPanel(rows);
+ loadResults();loadRanking();loadBalance();
+}
+function renderOpen(rows){
  var l=$('#lista');l.textContent='';
  var open=rows.filter(function(c){return c.status==='open'});
  if(!open.length)l.appendChild(mk('p','meta','Nenhum desafio aberto. Crie o primeiro.'));
  open.forEach(function(c){
   var mine=me&&c.creator_id===me.id;
   var row=mk('div','row'+(mine?' me':'')),a=mk('div');
-  a.appendChild(mk('div','who',names[c.creator_id]||'Jogador'));
+  a.appendChild(mk('div','who',nm(c.creator_id)));
   a.appendChild(mk('div','meta',c.platform+' · '+when(c.scheduled_at)+' · inscrição '+money(c.entry_cents)));
   row.appendChild(a);
   var b=mk('button','btn'+(mine?' ghost':''),mine?'Cancelar desafio':'Aceitar desafio');
@@ -241,90 +380,30 @@ async function load(){
    b.disabled=true;
    var x=await sb.rpc(mine?'x1_cancel_challenge':'x1_accept_challenge',{p_id:c.id});
    if(x.error){b.disabled=false;return toast(x.error.message,true)}
-   toast(mine?'Desafio cancelado':'Desafio aceito. O próximo passo é o pagamento da inscrição.');load();
+   toast(mine?'Desafio cancelado':'Desafio aceito. Agora pague a inscrição em Meus jogos.');load();
   };
   row.appendChild(b);l.appendChild(row);
  });
+}
+function renderMine(rows){
  var m=$('#minelist');m.textContent='';
  var my=me?rows.filter(function(c){return c.status!=='open'&&(c.creator_id===me.id||c.opponent_id===me.id)}):[];
  $('#mine').hidden=!my.length;
  my.forEach(function(c){
-  var row=mk('div','row me'),a=mk('div');
   var other=c.creator_id===me.id?c.opponent_id:c.creator_id;
-  a.appendChild(mk('div','who','x1 contra '+(names[other]||'adversário')));
-  a.appendChild(mk('div','meta',c.platform+' · '+when(c.scheduled_at)+' · '+money(c.entry_cents)));
-  row.appendChild(a);row.appendChild(mk('span','meta',STATUS[c.status]||c.status));m.appendChild(row);
- });
- renderPanel(rows);loadResults();
-}
-async function fetchNames(ids){
- var need=ids.filter(function(i){return i&&!names[i]});
- if(!need.length)return;
- var p=await sb.from('x1_profiles').select('id,gamertag').in('id',need);
- (p.data||[]).forEach(function(x){names[x.id]=x.gamertag});
-}
-async function act(fn,args,ok){
- var x=await sb.rpc(fn,args);
- if(x.error){toast(x.error.message,true);return null}
- toast(ok);load();return x;
-}
-function nm(id){return names[id]||'Jogador'}
-function renderPanel(rows){
- $('#painel').hidden=!role;$('#navpainel').hidden=!role;
- if(!role)return;
- var owner=role==='owner';
- $('#rolebadge').textContent=owner?'· Admin principal':'· Admin';
- $('#rolesub').textContent=owner?'Você controla tudo, incluindo a equipe de admins.':'Você pode liberar amistosos, publicar resultados e criar campeonatos.';
- var pa=$('#pa');pa.textContent='';
- var acc=rows.filter(function(c){return c.status==='accepted'});
- if(!acc.length)pa.appendChild(mk('p','meta','Nenhum amistoso aguardando liberação.'));
- acc.forEach(function(c){
-  var row=mk('div','row'),a=mk('div');
-  a.appendChild(mk('div','who',nm(c.creator_id)+' x '+nm(c.opponent_id)));
-  a.appendChild(mk('div','meta',c.platform+' · '+when(c.scheduled_at)+' · inscrição '+money(c.entry_cents)+' cada'));
+  var row=mk('div','row me'),a=mk('div');
+  a.appendChild(mk('div','who','x1 contra '+nm(other)));
+  a.appendChild(mk('div','meta',c.platform+' · '+when(c.scheduled_at)+' · '+money(c.entry_cents)+' · '+(STATUS[c.status]||c.status)));
   row.appendChild(a);
-  var b=mk('button','btn','Confirmar Pix e liberar');
-  b.onclick=function(){b.disabled=true;act('x1_release_challenge',{p_id:c.id},'Amistoso liberado').then(function(r){if(!r)b.disabled=false})};
-  row.appendChild(b);pa.appendChild(row);
- });
- var pr=$('#pr');pr.textContent='';
- var pl=rows.filter(function(c){return c.status==='paid'||c.status==='played'||c.status==='disputed'});
- if(!pl.length)pr.appendChild(mk('p','meta','Nenhum jogo aguardando resultado.'));
- pl.forEach(function(c){
-  var row=mk('div','row'),a=mk('div');
-  a.appendChild(mk('div','who',nm(c.creator_id)+' x '+nm(c.opponent_id)));
-  a.appendChild(mk('div','meta',when(c.scheduled_at)+' · '+(STATUS[c.status]||c.status)));
-  row.appendChild(a);
-  var f=mk('div','ar');
-  var i1=mk('input','sc');i1.type='number';i1.min=0;i1.max=99;i1.placeholder='0';i1.setAttribute('aria-label','Gols de '+nm(c.creator_id));
-  var i2=mk('input','sc');i2.type='number';i2.min=0;i2.max=99;i2.placeholder='0';i2.setAttribute('aria-label','Gols de '+nm(c.opponent_id));
-  var b=mk('button','btn','Publicar');
-  b.onclick=function(){
-   if(i1.value===''||i2.value==='')return toast('Informe os dois placares',true);
-   b.disabled=true;
-   act('x1_publish_result',{p_id:c.id,p_creator:parseInt(i1.value,10),p_opponent:parseInt(i2.value,10)},'Resultado publicado').then(function(r){if(!r)b.disabled=false});
-  };
-  f.appendChild(i1);f.appendChild(mk('span','meta','x'));f.appendChild(i2);f.appendChild(b);
-  row.appendChild(f);pr.appendChild(row);
- });
- $('#ownerbox').hidden=!owner;
- if(owner)loadAdmins();
-}
-async function loadAdmins(){
- var r=await sb.rpc('x1_list_admins');
- var l=$('#padm');l.textContent='';
- if(r.error)return l.appendChild(mk('p','meta',r.error.message));
- (r.data||[]).forEach(function(a){
-  var row=mk('div','row'+(a.role==='owner'?' me':'')),d=mk('div');
-  d.appendChild(mk('div','who',a.gamertag));
-  d.appendChild(mk('div','meta',a.role==='owner'?'Admin principal':'Admin'));
-  row.appendChild(d);
-  if(a.role==='admin'){
-   var b=mk('button','btn ghost','Remover');
-   b.onclick=async function(){var x=await sb.rpc('x1_remove_admin',{p_user:a.user_id});if(x.error)return toast(x.error.message,true);toast('Admin removido');loadAdmins()};
-   row.appendChild(b);
+  var ps=pays['challenge:'+c.id];
+  if(c.status==='accepted'){
+   if(!ps||ps==='rejected'){var b=mk('button','btn',ps==='rejected'?'Pagamento recusado: pagar de novo':'Pagar inscrição');b.onclick=function(){openPay('challenge',c.id,c.entry_cents)};row.appendChild(b)}
+   else row.appendChild(mk('span','meta',ps==='reported'?'Pagamento em análise':'Pagamento confirmado, aguardando o adversário'));
+  }else if(c.status==='paid'||c.status==='played'){
+   if(!myrep[c.id]){var r=mk('button','btn gold','Informar resultado');r.onclick=function(){openRes(c,other)};row.appendChild(r)}
+   else row.appendChild(mk('span','meta','Você já informou o resultado'));
   }
-  l.appendChild(row);
+  m.appendChild(row);
  });
 }
 async function loadResults(){
@@ -337,15 +416,232 @@ async function loadResults(){
  rows.forEach(function(c){
   var row=mk('div','row'),d=mk('div');
   d.appendChild(mk('div','who',nm(c.creator_id)+' '+c.creator_score+' x '+c.opponent_score+' '+nm(c.opponent_id)));
-  d.appendChild(mk('div','meta',c.winner_id?'Vencedor: '+nm(c.winner_id):'Empate'));
+  d.appendChild(mk('div','meta',c.winner_id?'Vencedor: '+nm(c.winner_id):'Empate (inscrições devolvidas)'));
   row.appendChild(d);l.appendChild(row);
+ });
+}
+async function loadRanking(){
+ var r=await sb.rpc('x1_ranking');var t=$('#rank');t.textContent='';
+ var d=r.data||[];
+ if(!d.length){var tr=mk('tr'),td=mk('td','meta','Ainda sem partidas finalizadas.');td.colSpan=5;tr.appendChild(td);t.appendChild(tr)}
+ d.forEach(function(x,i){var tr=mk('tr');tr.appendChild(mk('td','pos',String(i+1)));tr.appendChild(mk('td','',x.gamertag));tr.appendChild(mk('td','',x.platform));tr.appendChild(mk('td','',String(x.games)));tr.appendChild(mk('td','',String(x.wins)));t.appendChild(tr)});
+}
+
+/* ===== Campeonatos ===== */
+async function loadTournaments(){
+ var r=await sb.from('x1_tournaments').select('*').in('status',['open','running','finished']).order('starts_at',{ascending:false}).limit(12);
+ tours=r.data||[];
+ var e=await sb.from('x1_tournament_entries').select('*');entries=e.data||[];
+ var ids=[];tours.forEach(function(t){if(t.winner_id)ids.push(t.winner_id)});await fetchNames(ids);
+ var g=$('#torneios');g.textContent='';
+ if(!tours.length)g.appendChild(mk('p','meta','Nenhum campeonato por enquanto.'));
+ tours.forEach(function(t){
+  var paid=entries.filter(function(x){return x.tournament_id===t.id&&x.paid}).length;
+  var mine=me?entries.filter(function(x){return x.tournament_id===t.id&&x.user_id===me.id})[0]:null;
+  var c=mk('div','card');c.appendChild(mk('h3','',t.name));
+  c.appendChild(mk('div','meta','Mata-mata · '+t.max_players+' vagas · '+when(t.starts_at)));
+  c.appendChild(mk('div','meta','Inscrição '+money(t.entry_cents)+' · '+paid+' de '+t.max_players+' confirmados'));
+  if(t.status==='finished')c.appendChild(mk('div','meta','Campeão: '+nm(t.winner_id)));
+  if(t.status==='open'){
+   var b;
+   if(mine&&mine.paid){b=mk('button','btn ghost','Inscrição confirmada');b.disabled=true}
+   else if(mine){
+    var ps=pays['tournament:'+t.id];
+    if(ps==='reported'){b=mk('button','btn ghost','Pagamento em análise');b.disabled=true}
+    else{b=mk('button','btn',ps==='rejected'?'Pagamento recusado: pagar de novo':'Pagar inscrição');b.onclick=function(){openPay('tournament',t.id,t.entry_cents)}}
+   }else{
+    b=mk('button','btn','Inscrever-se por '+money(t.entry_cents));
+    b.onclick=async function(){
+     if(!me)return toast('Entre com Discord primeiro',true);
+     if(!profile)return $('#dprof').showModal();
+     var x=await sb.rpc('x1_join_tournament',{p_id:t.id});
+     if(x.error)return toast(x.error.message,true);
+     await load();openPay('tournament',t.id,t.entry_cents);
+    };
+   }
+   c.appendChild(b);
+  }else{
+   var v=mk('button','btn ghost','Ver chaveamento');v.onclick=function(){openBracket(t)};c.appendChild(v);
+  }
+  g.appendChild(c);
+ });
+}
+async function openBracket(t){
+ var r=await sb.from('x1_tournament_matches').select('*').eq('tournament_id',t.id).order('round').order('slot');
+ var ms=r.data||[],ids=[];ms.forEach(function(m){ids.push(m.player1,m.player2)});await fetchNames(ids);
+ $('#brt').textContent=t.name;var b=$('#brb');b.textContent='';
+ var last=0;
+ ms.forEach(function(m){
+  if(m.round!==last){last=m.round;b.appendChild(mk('div','rnd',rname(m.round,t.rounds)))}
+  var txt;
+  if(m.bye)txt=nm(m.player1)+' avança (folga)';
+  else if(!m.player1||!m.player2)txt=(m.player1?nm(m.player1):'A definir')+' x '+(m.player2?nm(m.player2):'A definir');
+  else txt=nm(m.player1)+(m.winner_id?' '+m.score1+' x '+m.score2+' ':' x ')+nm(m.player2);
+  b.appendChild(mk('div','mt',txt));
+ });
+ $('#dbr').showModal();
+}
+$('#brx').onclick=function(){$('#dbr').close()};
+
+/* ===== Painel ===== */
+async function renderPanel(rows){
+ $('#painel').hidden=!role;$('#navpainel').hidden=!role;
+ if(!role)return;
+ var ae=document.activeElement;
+ if(ae&&ae.tagName==='INPUT'&&$('#painel').contains(ae))return;
+ var owner=role==='owner';
+ $('#rolebadge').textContent=owner?'· Admin principal':'· Admin';
+ $('#rolesub').textContent=owner?'Você controla tudo, incluindo Pix, taxa, prêmios e a equipe.':'Você confirma pagamentos, decide resultados e cria campeonatos.';
+
+ var q=await sb.from('x1_payments').select('*').eq('status','reported').order('created_at');
+ var pend=q.data||[];await fetchNames(pend.map(function(x){return x.user_id}));
+ var pa=$('#pa');pa.textContent='';
+ if(!pend.length)pa.appendChild(mk('p','meta','Nenhum pagamento aguardando confirmação.'));
+ pend.forEach(function(p){
+  var label='Pagamento';
+  if(p.kind==='challenge'){var c=rows.filter(function(x){return x.id===p.ref_id})[0];label='Amistoso '+(c?nm(c.creator_id)+' x '+nm(c.opponent_id):'')}
+  else{var t=tours.filter(function(x){return x.id===p.ref_id})[0];label='Campeonato '+(t?t.name:'')}
+  var row=mk('div','row'),a=mk('div');
+  a.appendChild(mk('div','who',nm(p.user_id)+' · '+money(p.amount_cents)));
+  a.appendChild(mk('div','meta',label+' · informado '+when(p.created_at)+' · confira no seu banco'));
+  row.appendChild(a);
+  var f=mk('div','ar'),ok=mk('button','btn sm','Confirmar'),no=mk('button','btn ghost sm','Recusar');
+  ok.onclick=function(){ok.disabled=no.disabled=true;act('x1_confirm_payment',{p_id:p.id},'Pagamento confirmado').then(function(x){if(!x)ok.disabled=no.disabled=false})};
+  no.onclick=function(){ok.disabled=no.disabled=true;act('x1_reject_payment',{p_id:p.id},'Pagamento recusado').then(function(x){if(!x)ok.disabled=no.disabled=false})};
+  f.appendChild(ok);f.appendChild(no);row.appendChild(f);pa.appendChild(row);
+ });
+
+ var pl=rows.filter(function(c){return c.status==='paid'||c.status==='played'||c.status==='disputed'});
+ var reps={};
+ if(pl.length){var rq=await sb.from('x1_match_reports').select('*').in('challenge_id',pl.map(function(c){return c.id}));(rq.data||[]).forEach(function(x){(reps[x.challenge_id]=reps[x.challenge_id]||[]).push(x)})}
+ var pr=$('#pr');pr.textContent='';
+ if(!pl.length)pr.appendChild(mk('p','meta','Nenhum amistoso aguardando resultado.'));
+ pl.forEach(function(c){
+  var row=mk('div','row'),a=mk('div');
+  a.appendChild(mk('div','who',nm(c.creator_id)+' x '+nm(c.opponent_id)));
+  a.appendChild(mk('div','meta',when(c.scheduled_at)+' · '+(STATUS[c.status]||c.status)));
+  (reps[c.id]||[]).forEach(function(rp){
+   var line=mk('div','meta',nm(rp.reporter_id)+' informou: ele '+rp.my_score+' x '+rp.opp_score+' adversário ');
+   if(rp.proof_path){
+    var lk=mk('button','btn ghost sm','ver print');
+    lk.onclick=async function(){
+     var w=window.open('','_blank');
+     var u=await sb.storage.from('provas').createSignedUrl(rp.proof_path,300);
+     if(u.error||!u.data){if(w)w.close();return toast('Não foi possível abrir o print',true)}
+     if(w)w.location=u.data.signedUrl;
+    };
+    line.appendChild(lk);
+   }
+   a.appendChild(line);
+  });
+  row.appendChild(a);
+  var f=mk('div','ar');
+  var i1=mk('input','sc');i1.type='number';i1.min=0;i1.max=99;i1.placeholder='0';i1.setAttribute('aria-label','Gols de '+nm(c.creator_id));
+  var i2=mk('input','sc');i2.type='number';i2.min=0;i2.max=99;i2.placeholder='0';i2.setAttribute('aria-label','Gols de '+nm(c.opponent_id));
+  var b=mk('button','btn sm','Publicar');
+  b.onclick=function(){
+   if(i1.value===''||i2.value==='')return toast('Informe os dois placares ('+nm(c.creator_id)+' x '+nm(c.opponent_id)+')',true);
+   b.disabled=true;
+   act('x1_publish_result',{p_id:c.id,p_creator:parseInt(i1.value,10),p_opponent:parseInt(i2.value,10)},'Resultado publicado').then(function(x){if(!x)b.disabled=false});
+  };
+  f.appendChild(i1);f.appendChild(mk('span','meta','x'));f.appendChild(i2);f.appendChild(b);
+  row.appendChild(f);pr.appendChild(row);
+ });
+
+ var mq=await sb.from('x1_tournament_matches').select('*').is('winner_id',null).not('player1','is',null).not('player2','is',null);
+ var runIds=tours.filter(function(t){return t.status==='running'}).map(function(t){return t.id});
+ var ml=(mq.data||[]).filter(function(m){return runIds.indexOf(m.tournament_id)>=0});
+ var mids=[];ml.forEach(function(m){mids.push(m.player1,m.player2)});await fetchNames(mids);
+ var pm=$('#pm');pm.textContent='';
+ if(!ml.length)pm.appendChild(mk('p','meta','Nenhuma partida de campeonato pronta.'));
+ ml.forEach(function(m){
+  var t=tours.filter(function(x){return x.id===m.tournament_id})[0];
+  var row=mk('div','row'),a=mk('div');
+  a.appendChild(mk('div','who',nm(m.player1)+' x '+nm(m.player2)));
+  a.appendChild(mk('div','meta',t.name+' · '+rname(m.round,t.rounds)+' · sem empate'));
+  row.appendChild(a);
+  var f=mk('div','ar');
+  var i1=mk('input','sc');i1.type='number';i1.min=0;i1.max=99;i1.placeholder='0';
+  var i2=mk('input','sc');i2.type='number';i2.min=0;i2.max=99;i2.placeholder='0';
+  var b=mk('button','btn sm','Publicar');
+  b.onclick=function(){
+   if(i1.value===''||i2.value==='')return toast('Informe os dois placares',true);
+   b.disabled=true;
+   act('x1_publish_match',{p_match:m.id,p_s1:parseInt(i1.value,10),p_s2:parseInt(i2.value,10)},'Resultado publicado').then(function(x){if(!x)b.disabled=false});
+  };
+  f.appendChild(i1);f.appendChild(mk('span','meta','x'));f.appendChild(i2);f.appendChild(b);
+  row.appendChild(f);pm.appendChild(row);
+ });
+
+ var pt=$('#ptor');pt.textContent='';
+ var openT=tours.filter(function(t){return t.status==='open'});
+ if(!openT.length)pt.appendChild(mk('p','meta','Nenhum campeonato aguardando chaveamento.'));
+ openT.forEach(function(t){
+  var paid=entries.filter(function(x){return x.tournament_id===t.id&&x.paid}).length;
+  var row=mk('div','row'),a=mk('div');
+  a.appendChild(mk('div','who',t.name));
+  a.appendChild(mk('div','meta',paid+' de '+t.max_players+' inscrições confirmadas'));
+  row.appendChild(a);
+  var b=mk('button','btn sm','Fechar inscrições e gerar chaveamento');
+  b.onclick=function(){
+   if(!confirm('Fechar as inscrições de "'+t.name+'" e gerar o chaveamento? Não dá para desfazer.'))return;
+   b.disabled=true;act('x1_generate_bracket',{p_id:t.id},'Chaveamento gerado').then(function(x){if(!x)b.disabled=false});
+  };
+  row.appendChild(b);pt.appendChild(row);
+ });
+
+ $('#ownerbox').hidden=!owner;
+ if(owner){loadAdmins();loadOwed();
+  $('#cpk').value=cfg.pix_key||'';$('#cpn').value=cfg.pix_name||'';$('#cpc').value=cfg.pix_city||'';$('#cfe').value=cfg.fee_percent||'10';}
+}
+async function loadOwed(){
+ var r=await sb.rpc('x1_list_owed');var l=$('#powed');l.textContent='';
+ if(r.error)return l.appendChild(mk('p','meta',r.error.message));
+ if(!(r.data||[]).length)l.appendChild(mk('p','meta','Nenhum prêmio pendente.'));
+ (r.data||[]).forEach(function(o){
+  var row=mk('div','row'),d=mk('div');
+  d.appendChild(mk('div','who',o.gamertag+' · '+money(o.owed_cents)));
+  d.appendChild(mk('div','meta','Chave Pix: '+(o.pix_key||'ainda não cadastrou')));
+  row.appendChild(d);
+  var b=mk('button','btn sm','Marcar como pago');
+  b.onclick=function(){
+   if(!confirm('Confirma que você já enviou '+money(o.owed_cents)+' por Pix para '+o.gamertag+'?'))return;
+   b.disabled=true;act('x1_register_payout',{p_user:o.user_id,p_cents:o.owed_cents},'Pagamento registrado').then(function(x){if(!x)b.disabled=false});
+  };
+  row.appendChild(b);l.appendChild(row);
+ });
+}
+async function loadAdmins(){
+ var r=await sb.rpc('x1_list_admins');var l=$('#padm');l.textContent='';
+ if(r.error)return l.appendChild(mk('p','meta',r.error.message));
+ (r.data||[]).forEach(function(a){
+  var row=mk('div','row'+(a.role==='owner'?' me':'')),d=mk('div');
+  d.appendChild(mk('div','who',a.gamertag));
+  d.appendChild(mk('div','meta',a.role==='owner'?'Admin principal':'Admin'));
+  row.appendChild(d);
+  if(a.role==='admin'){
+   var b=mk('button','btn ghost sm','Remover');
+   b.onclick=async function(){var x=await sb.rpc('x1_remove_admin',{p_user:a.user_id});if(x.error)return toast(x.error.message,true);toast('Admin removido');loadAdmins()};
+   row.appendChild(b);
+  }
+  l.appendChild(row);
  });
 }
 $('#ftor').addEventListener('submit',async function(e){
  e.preventDefault();
- var x=await sb.rpc('x1_create_tournament',{p_name:$('#tn').value,p_format:$('#tf').value,p_max:parseInt($('#tm').value,10),p_entry:parseInt($('#te').value,10),p_starts:new Date($('#ts').value).toISOString()});
+ var x=await sb.rpc('x1_create_tournament',{p_name:$('#tn').value,p_format:'knockout',p_max:parseInt($('#tm').value,10),p_entry:parseInt($('#te').value,10),p_starts:new Date($('#ts').value).toISOString()});
  if(x.error)return toast(x.error.message,true);
- toast('Campeonato criado');$('#ftor').reset();loadTournaments();
+ toast('Campeonato criado');$('#ftor').reset();load();
+});
+$('#fcfg').addEventListener('submit',async function(e){
+ e.preventDefault();
+ var kv=[['pix_key',$('#cpk').value],['pix_name',$('#cpn').value],['pix_city',$('#cpc').value],['fee_percent',$('#cfe').value]];
+ for(var i=0;i<kv.length;i++){
+  var x=await sb.rpc('x1_set_setting',{p_key:kv[i][0],p_value:kv[i][1]});
+  if(x.error)return toast(x.error.message,true);
+  cfg[kv[i][0]]=kv[i][1].trim();
+ }
+ toast('Configurações salvas');
 });
 $('#fadm').addEventListener('submit',async function(e){
  e.preventDefault();
@@ -360,17 +656,6 @@ $('#fban').addEventListener('submit',async function(e){
  if(x.error)return toast(x.error.message,true);
  toast(ban?'Jogador banido':'Jogador reativado');$('#fban').reset();
 });
-async function loadTournaments(){
- var r=await sb.from('x1_tournaments').select('*').in('status',['open','running']).order('starts_at');
- var g=$('#torneios');g.textContent='';
- if(!(r.data||[]).length)g.appendChild(mk('p','meta','Nenhum campeonato aberto por enquanto.'));
- (r.data||[]).forEach(function(t){
-  var c=mk('div','card');c.appendChild(mk('h3','',t.name));
-  c.appendChild(mk('div','meta',(t.format==='knockout'?'Mata-mata':'Grupos + mata-mata')+' · '+t.max_players+' vagas · '+when(t.starts_at)));
-  c.appendChild(mk('div','meta','Inscrição '+money(t.entry_cents)));
-  var b=mk('button','btn ghost','Inscrições em breve');b.disabled=true;c.appendChild(b);g.appendChild(c);
- });
-}
 </script>
 </body>
 </html>
