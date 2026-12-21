@@ -5,165 +5,249 @@
 <title>X1 Arena – Amistosos e campeonatos de EA FC 27</title>
 <meta name="description" content="Marque amistosos x1 de EA FC 27 e dispute campeonatos.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#070d0a;--surf:#0e1812;--surf2:#14231a;--line:#1f3527;--tx:#eaf3ec;--mut:#8aa294;--grass:#2ee66b;--gold:#f2c14e;--red:#ff5d5d;color-scheme:dark}
-html{scroll-padding-top:70px;scroll-behavior:smooth}
+:root{--bg:#04070c;--panel:rgba(13,22,34,.72);--line:rgba(110,190,255,.14);--line2:rgba(110,220,255,.34);--tx:#e7f0f8;--mut:#8196aa;--cyan:#22d3ee;--neon:#3dffa0;--gold:#ffcf5a;--red:#ff5d73;--grad:linear-gradient(135deg,#3dffa0,#22d3ee);--r:10px;color-scheme:dark}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Barlow,system-ui,sans-serif}
-h1,h2,h3{font-family:'Barlow Condensed',Impact,sans-serif;margin:0;line-height:1}
+body{margin:0;color:var(--tx);font:16px/1.55 Inter,system-ui,sans-serif;background-color:var(--bg);min-height:100vh;
+background-image:radial-gradient(900px 500px at 85% -10%,rgba(34,211,238,.14),transparent 60%),radial-gradient(700px 500px at -10% 25%,rgba(61,255,160,.09),transparent 60%),linear-gradient(rgba(110,190,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(110,190,255,.04) 1px,transparent 1px);
+background-size:auto,auto,44px 44px,44px 44px;background-attachment:fixed}
+h1,h2,h3{font-family:'Chakra Petch',system-ui,sans-serif;margin:0;line-height:1.05;text-transform:uppercase}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:5;background:rgba(7,13,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
-header .wrap{display:flex;align-items:center;gap:14px;height:58px}
-.logo{font:800 24px 'Barlow Condensed';letter-spacing:.04em}.logo b{color:var(--grass)}
-nav{display:flex;gap:18px;margin-left:auto;font-size:14px;color:var(--mut)}
-nav a:hover{color:var(--tx)}
-#user{background:none;border:0;color:var(--gold);font:600 14px Barlow;cursor:pointer;padding:4px}
-.btn{display:inline-block;border:0;border-radius:4px;padding:10px 18px;font:700 15px Barlow;cursor:pointer;background:var(--grass);color:#04140a}
-.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--line)}
-.btn.gold{background:var(--gold);color:#1a1200}
-.btn.sm{padding:6px 12px;font-size:14px}
-.btn:hover{filter:brightness(1.1)}.btn:disabled{opacity:.5;cursor:not-allowed}
-.pitch{background:
-linear-gradient(90deg,transparent calc(50% - 1px),rgba(46,230,107,.18) calc(50% - 1px),rgba(46,230,107,.18) calc(50% + 1px),transparent calc(50% + 1px)),
-radial-gradient(circle at 50% 50%,transparent 90px,rgba(46,230,107,.18) 91px,rgba(46,230,107,.18) 93px,transparent 94px),
-repeating-linear-gradient(90deg,#0a1a10 0 80px,#0c2014 80px 160px)}
-.hero{padding:72px 0 56px;border-bottom:1px solid var(--line)}
-.hero h1{font-size:clamp(52px,11vw,120px);font-weight:800}
-.hero h1 span{display:block;color:var(--grass)}
-.hero p{max-width:46ch;color:var(--mut);font-size:18px;margin:18px 0 26px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.mono{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase}
+
+/* header */
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(4,7,12,.74);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+header .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px 'Chakra Petch';letter-spacing:.14em}
+.logo i{width:26px;height:26px;background:var(--grad);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.logo b{color:var(--cyan)}
+nav{display:flex;gap:26px;margin-left:auto}
+nav a{position:relative;padding:6px 0;font:600 13px 'Chakra Petch';letter-spacing:.1em;text-transform:uppercase;color:var(--mut);transition:color .2s}
+nav a:hover,nav a.on{color:var(--tx)}
+nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:var(--grad);box-shadow:0 0 10px var(--cyan)}
+#user{background:rgba(255,207,90,.08);border:1px solid rgba(255,207,90,.3);color:var(--gold);font:600 13px 'Chakra Petch';letter-spacing:.06em;padding:7px 12px;border-radius:8px;cursor:pointer}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:8px;padding:11px 20px;font:700 13px 'Chakra Petch';letter-spacing:.08em;text-transform:uppercase;cursor:pointer;background:var(--grad);color:#02130b;transition:transform .15s,box-shadow .2s}
+.btn:hover{box-shadow:0 0 22px rgba(34,211,238,.45);transform:translateY(-1px)}
+.btn.ghost{background:rgba(255,255,255,.03);color:var(--tx);border:1px solid var(--line2)}
+.btn.ghost:hover{border-color:var(--cyan);box-shadow:0 0 16px rgba(34,211,238,.25)}
+.btn.gold{background:linear-gradient(135deg,#ffd978,#ffb13d);color:#1d1200}
+.btn.sm{padding:7px 13px;font-size:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* hero */
+.hero{padding:80px 0 24px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(44px,8vw,92px);font-weight:700;line-height:.95}
+.hero h1 span{display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:48ch;color:var(--mut);font-size:18px;margin:20px 0 28px}
+.eyebrow{color:var(--cyan);margin-bottom:18px;display:block}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-section{padding:48px 0;border-bottom:1px solid var(--line)}
-.head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
-h2{font-size:clamp(34px,6vw,52px);font-weight:800}
-.sub{color:var(--mut);margin:6px 0 0}
+.hud{width:100%;max-width:340px;aspect-ratio:1;margin:auto;border-radius:50%;position:relative;border:1px solid var(--line2);box-shadow:inset 0 0 70px rgba(34,211,238,.16),0 0 50px rgba(34,211,238,.1)}
+.hud::before,.hud::after{content:"";position:absolute;inset:13%;border-radius:50%;border:1px dashed var(--line2);animation:spin 50s linear infinite}
+.hud::after{inset:30%;border-style:solid;border-color:rgba(61,255,160,.4);animation-direction:reverse}
+.hud span{position:absolute;inset:0;display:grid;place-items:center;font:700 72px 'Chakra Petch';background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.stat b{display:block;font:700 34px 'Chakra Petch';background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--mut)}
+.warn{background:rgba(255,207,90,.08);border:1px solid rgba(255,207,90,.4);color:var(--gold);padding:12px 16px;border-radius:var(--r);margin:16px 0}
+
+/* sections */
+section{padding:56px 0}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+h2{font-size:clamp(28px,4.5vw,42px);font-weight:700}
+.sub{color:var(--mut);margin:8px 0 0}
+.cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:36px;align-items:start}
 .list{display:grid;gap:10px}
-.row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:var(--surf);border:1px solid var(--line);border-left:3px solid var(--grass);padding:14px 16px;border-radius:4px}
-.row.me{border-left-color:var(--gold)}
-.who{font:700 22px 'Barlow Condensed'}
+.list>p.meta,.grid>p.meta{margin:0;padding:22px;border:1px dashed var(--line2);border-radius:var(--r);text-align:center}
+.row{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;position:relative;background:var(--panel);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 16px 22px;transition:border-color .2s}
+.row::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--grad);box-shadow:0 0 12px rgba(61,255,160,.6)}
+.row.me::before{background:linear-gradient(var(--gold),#ff9f43);box-shadow:0 0 12px rgba(255,207,90,.6)}
+.row:hover{border-color:var(--line2)}
+.who{font:700 19px 'Chakra Petch';letter-spacing:.02em}
 .meta{color:var(--mut);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.card{background:var(--surf);border:1px solid var(--line);padding:20px;border-radius:4px;display:flex;flex-direction:column;gap:10px}
-.card h3{font-size:28px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;counter-reset:s}
-.steps div{background:var(--surf);border:1px solid var(--line);padding:18px;border-radius:4px;counter-increment:s}
-.steps div::before{content:counter(s);display:block;font:800 40px 'Barlow Condensed';color:var(--grass)}
-.steps b{display:block;font-size:17px;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.card{position:relative;background:var(--panel);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--grad)}
+.card h3{font-size:22px;letter-spacing:.04em}
+.card .btn{margin-top:6px}
+
+/* painel (accordions) */
+.acc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px}
+.acc>summary{cursor:pointer;list-style:none;padding:16px 18px;font:700 15px 'Chakra Petch';letter-spacing:.1em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary::after{content:"+";color:var(--cyan);font-size:22px;line-height:1}
+.acc[open]>summary::after{content:"–"}
+.acc>.body{padding:0 18px 18px}
+.badge{font-size:.45em;color:var(--gold);vertical-align:middle;letter-spacing:.12em}
+
+/* ranking */
+.table-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+table{width:100%;border-collapse:collapse;min-width:460px}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font:600 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase}
+tr:last-child td{border-bottom:0}
+td.pos{font:700 22px 'Chakra Petch';color:var(--mut);width:56px}
+tbody tr:nth-child(1) td.pos{color:var(--gold)}tbody tr:nth-child(2) td.pos{color:#cfd8e3}tbody tr:nth-child(3) td.pos{color:#e0955a}
+
+/* como funciona */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;counter-reset:s}
+.steps div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;counter-increment:s}
+.steps div::before{content:counter(s,decimal-leading-zero);display:block;font:700 34px 'Chakra Petch';background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}
+.steps b{display:block;font:700 16px 'Chakra Petch';letter-spacing:.04em;margin-bottom:4px}
 .steps span{color:var(--mut);font-size:15px}
-.legal{font-size:13px;color:var(--mut);padding:28px 0 40px}
-.warn{background:#2a1a00;border:1px solid var(--gold);color:var(--gold);padding:12px 16px;border-radius:4px;margin:16px 0}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:420px}
-th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line)}
-th{color:var(--mut);font-weight:600;font-size:13px}
-td.pos{font:800 22px 'Barlow Condensed';color:var(--gold);width:48px}
-dialog{background:var(--surf);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:24px;width:min(460px,92vw);max-height:90vh;overflow:auto}
-dialog::backdrop{background:rgba(0,0,0,.7)}
-dialog h3{font-size:30px;margin-bottom:14px}
-label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
-input,select{width:100%;padding:10px;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:4px;font:16px Barlow}
+
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--mut);font-size:13px}
+footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+footer p{margin:0;max-width:64ch}
+
+/* formulários, dialogs, utilitários */
+dialog{background:#09121e;color:var(--tx);border:1px solid var(--line2);border-radius:14px;padding:26px;width:min(480px,92vw);max-height:90vh;overflow:auto;box-shadow:0 0 70px rgba(34,211,238,.2)}
+dialog::backdrop{background:rgba(2,5,9,.78);backdrop-filter:blur(3px)}
+dialog h3{font-size:26px;margin-bottom:14px}
+label{display:block;font:600 12px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
+input,select{width:100%;padding:11px 12px;background:rgba(2,6,12,.8);color:var(--tx);border:1px solid var(--line);border-radius:8px;font:16px Inter,sans-serif}
+input:focus,select:focus{outline:0;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
 input[type=checkbox]{width:auto;margin-right:8px}
-.chk{display:flex;align-items:flex-start;color:var(--tx);font-size:14px}
-.acts{display:flex;gap:10px;margin-top:20px;justify-content:flex-end}
-.copy{word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px;font:13px/1.4 monospace;user-select:all}
-.big{font:800 40px 'Barlow Condensed';color:var(--grass)}
-#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--grass);color:#04140a;font-weight:700;padding:10px 18px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:20}
-#toast.err{background:var(--red);color:#fff}
-#toast.on{opacity:1}
-.sec{font-size:28px;margin:30px 0 12px}
+.chk{display:flex;align-items:flex-start;color:var(--tx);font:14px Inter;letter-spacing:0;text-transform:none}
+.acts{display:flex;gap:10px;margin-top:22px;justify-content:flex-end;flex-wrap:wrap}
+.copy{word-break:break-all;background:rgba(2,6,12,.8);border:1px solid var(--line);border-radius:8px;padding:11px;font:13px/1.4 ui-monospace,monospace;user-select:all}
+.big{font:700 42px 'Chakra Petch';background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .ar input{width:auto;min-width:0}.ar input.sc{width:64px;text-align:center}
 .pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}
-.badge{font-size:.5em;color:var(--gold);vertical-align:middle}
-.rnd{margin:14px 0 6px;font:700 20px 'Barlow Condensed';color:var(--grass)}
-.mt{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 12px;margin-bottom:6px;font-size:15px}
-@media(max-width:640px){nav a{display:none}.row{grid-template-columns:1fr}}
+.rnd{margin:16px 0 8px;font:700 16px 'Chakra Petch';letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
+.mt{background:rgba(2,6,12,.7);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-bottom:6px;font-size:15px}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--grad);color:#02130b;font-weight:700;padding:11px 20px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:50;box-shadow:0 0 30px rgba(34,211,238,.4)}
+#toast.err{background:var(--red);color:#fff;box-shadow:0 0 30px rgba(255,93,115,.4)}
+#toast.on{opacity:1}
+
+/* mobile */
+.tabbar{display:none}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hud{display:none}.cols{grid-template-columns:1fr;gap:48px}}
+@media(max-width:760px){
+ nav{display:none}.row{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat{padding:12px}.stat b{font-size:24px}.stat span{font-size:12px}
+ .tabbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;background:rgba(4,7,12,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+ .tabbar a{flex:1;text-align:center;padding:12px 4px;font:600 11px 'Chakra Petch';letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+ .tabbar a.on{color:var(--cyan)}
+ body{padding-bottom:64px}#toast{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+ header .wrap{gap:10px}#user{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<a class="logo" href="#topo">X1<b>ARENA</b></a>
+<a class="logo" href="#topo"><i></i><span>X1<b>ARENA</b></span></a>
 <nav><a href="#desafios">Desafios</a><a href="#campeonatos">Campeonatos</a><a href="#ranking">Ranking</a><a href="#como">Como funciona</a><a href="#painel" id="navpainel" hidden>Painel</a></nav>
 <button id="user" hidden></button>
-<button class="btn" id="auth">Entrar com Discord</button>
+<button class="btn sm" id="auth">Entrar com Discord</button>
 </div></header>
 
 <main id="topo">
-<div class="hero pitch"><div class="wrap">
-<h1>Chama pro x1.<span>EA FC 27.</span></h1>
-<p>Marque amistosos, entre em campeonatos e suba no ranking. Resultado confirmado pelos dois jogadores.</p>
+<div class="hero"><div class="wrap">
+<div>
+<span class="eyebrow mono">EA FC 27 · Amistosos e campeonatos</span>
+<h1>Chama pro x1.<span>Prove no campo.</span></h1>
+<p>Marque amistosos, entre em campeonatos e suba no ranking. Pagamento por Pix, resultado confirmado pelos dois jogadores.</p>
 <div class="cta"><button class="btn" data-new>Criar desafio</button><a class="btn ghost" href="#campeonatos">Ver campeonatos</a></div>
 <div id="cfgwarn" class="warn" hidden>Falta configurar o Supabase: edite SUPABASE_URL e SUPABASE_KEY no script do index.html.</div>
+</div>
+<div class="hud" aria-hidden="true"><span>X1</span></div>
+<div class="stats">
+<div class="stat"><b id="stOpen">0</b><span>Desafios abertos</span></div>
+<div class="stat"><b id="stTour">0</b><span>Campeonatos ativos</span></div>
+<div class="stat"><b>R$ 2</b><span>Inscrição a partir de</span></div>
+</div>
 </div></div>
 
 <section id="mine" hidden><div class="wrap">
-<div class="head"><div><h2>Meus jogos</h2><p class="sub">Pague a inscrição, jogue e informe o placar com o print.</p></div></div>
+<div class="head"><div><span class="eyebrow mono">Sua área</span><h2>Meus jogos</h2><p class="sub">Pague a inscrição, jogue e informe o placar com o print.</p></div></div>
 <div class="list" id="minelist"></div>
 </div></section>
 
 <section id="painel" hidden><div class="wrap">
-<div class="head"><div><h2>Painel <span class="badge" id="rolebadge"></span></h2><p class="sub" id="rolesub"></p></div></div>
-<h3 class="sec">Pagamentos a confirmar</h3><div class="list" id="pa"></div>
-<h3 class="sec">Resultados dos amistosos</h3><div class="list" id="pr"></div>
-<h3 class="sec">Partidas de campeonato</h3><div class="list" id="pm"></div>
-<h3 class="sec">Campeonatos</h3><div class="list" id="ptor"></div>
-<form id="ftor" class="card" style="margin-top:12px"><div class="pf">
+<div class="head"><div><span class="eyebrow mono">Administração</span><h2>Painel <span class="badge" id="rolebadge"></span></h2><p class="sub" id="rolesub"></p></div></div>
+<details class="acc" open><summary>Pagamentos a confirmar</summary><div class="body"><div class="list" id="pa"></div></div></details>
+<details class="acc"><summary>Resultados dos amistosos</summary><div class="body"><div class="list" id="pr"></div></div></details>
+<details class="acc"><summary>Partidas de campeonato</summary><div class="body"><div class="list" id="pm"></div></div></details>
+<details class="acc"><summary>Campeonatos</summary><div class="body">
+<div class="list" id="ptor"></div>
+<form id="ftor" class="card" style="margin-top:14px"><div class="pf">
 <div><label for="tn">Nome</label><input id="tn" required minlength="3" maxlength="40"></div>
 <div><label for="tm">Vagas</label><select id="tm"><option>8</option><option selected>16</option><option>32</option></select></div>
 <div><label for="te">Inscrição</label><select id="te"><option value="200">R$ 2,00</option><option value="500">R$ 5,00</option><option value="1000">R$ 10,00</option></select></div>
 <div><label for="ts">Início</label><input id="ts" type="datetime-local" required></div>
 </div><div><button class="btn gold">Criar campeonato (mata-mata)</button></div></form>
+</div></details>
 <div id="ownerbox" hidden>
-<h3 class="sec">Pix e taxa</h3>
-<form id="fcfg" class="card"><div class="pf">
+<details class="acc"><summary>Pix e taxa</summary><div class="body">
+<form id="fcfg"><div class="pf">
 <div><label for="cpk">Chave Pix que recebe</label><input id="cpk" required maxlength="77"></div>
 <div><label for="cpn">Nome do recebedor</label><input id="cpn" required maxlength="25"></div>
 <div><label for="cpc">Cidade</label><input id="cpc" required maxlength="15"></div>
 <div><label for="cfe">Taxa da plataforma (%)</label><input id="cfe" type="number" min="0" max="50" required></div>
-</div><div><button class="btn">Salvar configurações</button></div></form>
-<h3 class="sec">Prêmios a pagar</h3><div class="list" id="powed"></div>
-<h3 class="sec">Administradores</h3><div class="list" id="padm"></div>
-<form id="fadm" class="ar" style="margin-top:12px"><input id="admtag" placeholder="ID do jogador" required maxlength="24"><button class="btn">Adicionar admin</button></form>
-<h3 class="sec">Banir jogador</h3>
-<form id="fban" class="ar"><input id="bantag" placeholder="ID do jogador" required maxlength="24"><button class="btn ghost" value="1">Banir</button><button class="btn ghost" value="0">Reativar</button></form>
+</div><div style="margin-top:14px"><button class="btn">Salvar configurações</button></div></form>
+</div></details>
+<details class="acc"><summary>Prêmios a pagar</summary><div class="body"><div class="list" id="powed"></div></div></details>
+<details class="acc"><summary>Equipe e jogadores</summary><div class="body">
+<div class="list" id="padm"></div>
+<form id="fadm" class="ar" style="margin-top:12px"><input id="admtag" placeholder="ID do jogador" required maxlength="24"><button class="btn sm">Adicionar admin</button></form>
+<label>Banir ou reativar jogador</label>
+<form id="fban" class="ar"><input id="bantag" placeholder="ID do jogador" required maxlength="24"><button class="btn ghost sm" value="1">Banir</button><button class="btn ghost sm" value="0">Reativar</button></form>
+</div></details>
 </div>
 </div></section>
 
-<section id="desafios"><div class="wrap">
-<div class="head"><div><h2>Desafios abertos</h2><p class="sub">Aceite um desafio ou publique o seu.</p></div><button class="btn gold" data-new>Criar desafio</button></div>
+<section id="arena"><div class="wrap"><div class="cols">
+<div id="desafios">
+<div class="head"><div><span class="eyebrow mono">01 · Matchmaking</span><h2>Desafios abertos</h2><p class="sub">Aceite um desafio ou publique o seu.</p></div><button class="btn gold" data-new>Criar desafio</button></div>
 <div class="list" id="lista"></div>
-</div></section>
-
-<section id="resultados"><div class="wrap">
-<div class="head"><h2>Últimos resultados</h2></div>
+</div>
+<aside id="resultados">
+<div class="head"><div><span class="eyebrow mono">02 · Feed</span><h2>Resultados</h2></div></div>
 <div class="list" id="reslist"></div>
-</div></section>
+</aside>
+</div></div></section>
 
 <section id="campeonatos"><div class="wrap">
-<div class="head"><div><h2>Campeonatos</h2><p class="sub">Mata-mata. Inscrição paga por Pix e confirmada por um admin.</p></div></div>
+<div class="head"><div><span class="eyebrow mono">03 · Torneios</span><h2>Campeonatos</h2><p class="sub">Mata-mata. Inscrição paga por Pix e confirmada por um admin.</p></div></div>
 <div class="grid" id="torneios"></div>
 </div></section>
 
 <section id="ranking"><div class="wrap">
-<div class="head"><div><h2>Ranking</h2><p class="sub">Amistosos dos últimos 30 dias.</p></div></div>
-<div class="table-wrap"><table><thead><tr><th></th><th>Jogador</th><th>Plataforma</th><th>Jogos</th><th>Vitórias</th></tr></thead><tbody id="rank"></tbody></table></div>
+<div class="head"><div><span class="eyebrow mono">04 · Ladder</span><h2>Ranking</h2><p class="sub">Amistosos dos últimos 30 dias.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Jogador</th><th>Plataforma</th><th>Jogos</th><th>Vitórias</th></tr></thead><tbody id="rank"></tbody></table></div>
 </div></section>
 
 <section id="como"><div class="wrap">
-<div class="head"><h2>Como funciona</h2></div>
+<div class="head"><div><span class="eyebrow mono">05 · Passo a passo</span><h2>Como funciona</h2></div></div>
 <div class="steps">
 <div><b>Entre com Discord</b><span>Informe seu ID da EA e a plataforma no perfil.</span></div>
-<div><b>Crie ou aceite um desafio</b><span>Escolha horário e valor da inscrição.</span></div>
+<div><b>Crie ou aceite</b><span>Escolha horário e valor da inscrição.</span></div>
 <div><b>Pague por Pix</b><span>Copie o Pix, pague e clique em Já paguei. Um admin confirma.</span></div>
-<div><b>Jogue e informe o placar</b><span>Os dois enviam o placar e o print. Se baterem, o resultado sai na hora.</span></div>
-<div><b>Receba o prêmio</b><span>Cadastre sua chave Pix em seu nome. Se houver divergência, a moderação decide.</span></div>
+<div><b>Jogue e informe</b><span>Os dois enviam placar e print. Se baterem, o resultado sai na hora.</span></div>
+<div><b>Receba o prêmio</b><span>Cadastre sua chave Pix em seu nome. Divergências são decididas pela moderação.</span></div>
 </div>
 </div></section>
 </main>
 
-<div class="wrap legal">Plataforma independente, sem vínculo com a EA Sports. Somente maiores de 18 anos. Participe com responsabilidade.</div>
+<footer><div class="wrap">
+<a class="logo" href="#topo"><i></i><span>X1<b>ARENA</b></span></a>
+<p>Plataforma independente, sem vínculo com a EA Sports. Somente maiores de 18 anos. Participe com responsabilidade.</p>
+</div></footer>
+
+<nav class="tabbar" aria-label="Navegação">
+<a href="#desafios">Desafios</a><a href="#campeonatos">Torneios</a><a href="#ranking">Ranking</a><a href="#painel" id="tabpainel" hidden>Painel</a>
+</nav>
 
 <dialog id="dnew"><form method="dialog" id="fnew">
 <h3>Novo desafio</h3>
@@ -365,7 +449,7 @@ async function load(){
 }
 function renderOpen(rows){
  var l=$('#lista');l.textContent='';
- var open=rows.filter(function(c){return c.status==='open'});
+ var open=rows.filter(function(c){return c.status==='open'});$('#stOpen').textContent=open.length;
  if(!open.length)l.appendChild(mk('p','meta','Nenhum desafio aberto. Crie o primeiro.'));
  open.forEach(function(c){
   var mine=me&&c.creator_id===me.id;
@@ -430,7 +514,7 @@ async function loadRanking(){
 /* ===== Campeonatos ===== */
 async function loadTournaments(){
  var r=await sb.from('x1_tournaments').select('*').in('status',['open','running','finished']).order('starts_at',{ascending:false}).limit(12);
- tours=r.data||[];
+ tours=r.data||[];$('#stTour').textContent=tours.filter(function(t){return t.status!=='finished'}).length;
  var e=await sb.from('x1_tournament_entries').select('*');entries=e.data||[];
  var ids=[];tours.forEach(function(t){if(t.winner_id)ids.push(t.winner_id)});await fetchNames(ids);
  var g=$('#torneios');g.textContent='';
@@ -485,7 +569,7 @@ $('#brx').onclick=function(){$('#dbr').close()};
 
 /* ===== Painel ===== */
 async function renderPanel(rows){
- $('#painel').hidden=!role;$('#navpainel').hidden=!role;
+ $('#painel').hidden=!role;$('#navpainel').hidden=!role;$('#tabpainel').hidden=!role;
  if(!role)return;
  var ae=document.activeElement;
  if(ae&&ae.tagName==='INPUT'&&$('#painel').contains(ae))return;
@@ -656,6 +740,13 @@ $('#fban').addEventListener('submit',async function(e){
  if(x.error)return toast(x.error.message,true);
  toast(ban?'Jogador banido':'Jogador reativado');$('#fban').reset();
 });
+
+/* destaque do menu conforme a rolagem */
+(function(){
+ var links=document.querySelectorAll('nav a,.tabbar a');
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'});
+ ['desafios','campeonatos','ranking','como','painel'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
+})();
 </script>
 </body>
 </html>
