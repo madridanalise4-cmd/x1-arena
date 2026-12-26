@@ -32,7 +32,7 @@ textarea{width:100%;box-sizing:border-box}.sc{width:64px}.j{padding:8px 0;border
 <section id="adm" hidden><div class="card l"><input id="tn" placeholder="Nome do campeonato" maxlength="40">
 <select id="tv"><option>6</option><option>8</option><option>10</option><option>12</option><option selected>16</option><option>32</option></select>
 <select id="tf"><option value="mata">Mata-mata</option><option value="liga">Pontos corridos (turno)</option><option value="liga2">Pontos corridos (ida e volta)</option><option value="grupos">Grupos + mata-mata</option></select>
-<button class="go" id="criar">Criar campeonato</button></div></section>
+<h3 style="width:100%">Regras</h3><label>Tempo de cada tempo<br><select id="rt"><option>4 minutos</option><option>5 minutos</option><option>6 minutos</option><option>8 minutos</option><option>10 minutos</option></select></label><label>Times<br><select id="re"><option>Clubes</option><option>Seleções</option><option>Clubes ou seleções</option></select></label><label>Categoria<br><select id="rc"><option>Masculino</option><option>Feminino</option><option>Livre</option></select></label><label>Estrelas<br><select id="rs"><option>Livre</option><option>Somente 5 estrelas</option><option>Até 4,5 estrelas</option><option>Até 4 estrelas</option></select></label><label>Escolha do time<br><select id="rm"><option>Livre</option><option>Por sorteio</option><option>Sem repetir time</option></select></label><textarea id="rx" rows="4" maxlength="1000" placeholder="Outras regras: prazo dos jogos, queda de conexão, W.O., prints do placar…"></textarea><button class="go" id="criar">Criar campeonato</button></div></section>
 </main>
 <footer>P.A CAMPI · Campeonatos de EA FC 27 · Sem vínculo com a EA Sports</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -72,6 +72,7 @@ async function gravar(c){var r=await sb.from('pa_camp').update({status:c.status,
 
 function desenhar(c){var d=mk('div',null,$('#camp'),'card');mk('h3',c.nome,d);
  mk('div',FMT[c.formato]+' · '+c.jogadores.length+'/'+c.vagas+' jogadores · '+{fechado:'inscrições fechadas',aberto:'inscrições abertas',andamento:'em andamento',fim:'encerrado'}[c.status],d);
+ var rg=mk('details',null,d);mk('summary','Regras',rg);Object.entries(c.regras||{}).forEach(function(e){if(e[1])mk('div',e[0]+': '+e[1],rg,'j').style.whiteSpace='pre-wrap'});
  if(c.status==='aberto'||c.status==='fechado'){c.jogadores.forEach(function(i,k){mk('div',(k+1)+'. '+nm(i)+(discs[i]?' · Discord: '+discs[i]:''),d,'j')});
   if(dono&&c.jogadores.length<c.vagas)mk('button',c.status==='aberto'?'Fechar inscrições':'Abrir inscrições',d).onclick=async function(){var r=await sb.from('pa_camp').update({status:c.status==='aberto'?'fechado':'aberto'}).eq('id',c.id);msg(r.error&&r.error.message);load()};
   if(!me&&c.status==='aberto')mk('p','Entre com o Discord para se inscrever.',d);
@@ -100,7 +101,7 @@ async function sessao(s){me=s?s.user:null;perfil=null;dono=false;
 $('#auth').onclick=async function(){if(me)return sb.auth.signOut();var r=await sb.auth.signInWithOAuth({provider:'discord',options:{redirectTo:location.origin+location.pathname}});if(r.error)msg(r.error.message)};
 $('#salvar').onclick=async function(){if(!$('#ad').checked||$('#gt').value.trim().length<3)return msg('Preencha o ID e confirme a idade');
  var r=await sb.from('x1_profiles').insert({id:me.id,gamertag:$('#gt').value.trim(),platform:$('#pl').value,discord:(me.user_metadata||{}).full_name||(me.user_metadata||{}).name||null,adult_confirmed:true});if(r.error)return msg(r.error.message);sessao({user:me})};
-$('#criar').onclick=async function(){var r=await sb.from('pa_camp').insert({nome:$('#tn').value.trim(),vagas:+$('#tv').value,formato:$('#tf').value});msg(r.error?r.error.message:'Campeonato criado');load()};
+$('#criar').onclick=async function(){var r=await sb.from('pa_camp').insert({nome:$('#tn').value.trim(),vagas:+$('#tv').value,formato:$('#tf').value,regras:{'Cada tempo':$('#rt').value,'Times':$('#re').value,'Categoria':$('#rc').value,'Estrelas':$('#rs').value,'Escolha do time':$('#rm').value,'Outras':$('#rx').value.trim()}});msg(r.error?r.error.message:'Campeonato criado');load()};
 
 var TIMES=[];
 function add(tipo,est,txt,g){txt.split('|').forEach(function(n){var f=n[0]==='*';TIMES.push({t:tipo,g:g||(f?'f':'m'),e:est,n:f?n.slice(1):n})})}
