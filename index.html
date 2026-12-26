@@ -348,8 +348,11 @@ $('#pdone').onclick=async function(){
 if(SUPABASE_URL.indexOf('COLE')===0){$('#cfgwarn').hidden=false}
 else{sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);init()}
 async function init(){
+ var q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.slice(1));
+ var falha=q.get('error_description')||h.get('error_description');
+ if(falha)toast('Erro no login: '+falha,true);
  var r=await sb.auth.getSession();await setSession(r.data.session);
- sb.auth.onAuthStateChange(function(_e,s){setSession(s)});
+ sb.auth.onAuthStateChange(function(e,s){if(e!=='INITIAL_SESSION')setTimeout(function(){setSession(s)},0)});
  sb.channel('x1').on('postgres_changes',{event:'*',schema:'public',table:'x1_challenges'},load).subscribe();
 }
 async function setSession(s){
@@ -368,7 +371,7 @@ async function setSession(s){
 $('#auth').onclick=async function(){
  if(!sb)return toast('Configure o Supabase primeiro',true);
  if(me){await sb.auth.signOut();return}
- var r=await sb.auth.signInWithOAuth({provider:'discord',options:{redirectTo:location.origin}});
+ var r=await sb.auth.signInWithOAuth({provider:'discord',options:{redirectTo:location.origin+location.pathname}});
  if(r.error)toast('Não foi possível entrar: '+r.error.message,true);
 };
 document.querySelectorAll('[data-new]').forEach(function(b){b.onclick=function(){
