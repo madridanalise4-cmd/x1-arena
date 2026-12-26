@@ -1,310 +1,97 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<title>X1 Arena – Amistosos e campeonatos de EA FC 27</title>
-<meta name="description" content="Marque amistosos x1 de EA FC 27 e dispute campeonatos.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>P.A CAMPI – Campeonatos EA FC 27</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-:root{--bg:#04070c;--panel:rgba(13,22,34,.72);--line:rgba(110,190,255,.14);--line2:rgba(110,220,255,.34);--tx:#e7f0f8;--mut:#8196aa;--cyan:#22d3ee;--neon:#3dffa0;--gold:#ffcf5a;--red:#ff5d73;--grad:linear-gradient(135deg,#3dffa0,#22d3ee);--r:10px;color-scheme:dark}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;color:var(--tx);font:16px/1.55 Inter,system-ui,sans-serif;background-color:var(--bg);min-height:100vh;
-background-image:radial-gradient(900px 500px at 85% -10%,rgba(34,211,238,.14),transparent 60%),radial-gradient(700px 500px at -10% 25%,rgba(61,255,160,.09),transparent 60%),linear-gradient(rgba(110,190,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(110,190,255,.04) 1px,transparent 1px);
-background-size:auto,auto,44px 44px,44px 44px;background-attachment:fixed}
-h1,h2,h3{font-family:'Chakra Petch',system-ui,sans-serif;margin:0;line-height:1.05;text-transform:uppercase}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
-.mono{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase}
-
-/* header */
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(4,7,12,.74);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
-header .wrap{display:flex;align-items:center;gap:20px;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font:700 20px 'Chakra Petch';letter-spacing:.14em}
-.logo i{width:26px;height:26px;background:var(--grad);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
-.logo b{color:var(--cyan)}
-nav{display:flex;gap:26px;margin-left:auto}
-nav a{position:relative;padding:6px 0;font:600 13px 'Chakra Petch';letter-spacing:.1em;text-transform:uppercase;color:var(--mut);transition:color .2s}
-nav a:hover,nav a.on{color:var(--tx)}
-nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:var(--grad);box-shadow:0 0 10px var(--cyan)}
-#user{background:rgba(255,207,90,.08);border:1px solid rgba(255,207,90,.3);color:var(--gold);font:600 13px 'Chakra Petch';letter-spacing:.06em;padding:7px 12px;border-radius:8px;cursor:pointer}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:8px;padding:11px 20px;font:700 13px 'Chakra Petch';letter-spacing:.08em;text-transform:uppercase;cursor:pointer;background:var(--grad);color:#02130b;transition:transform .15s,box-shadow .2s}
-.btn:hover{box-shadow:0 0 22px rgba(34,211,238,.45);transform:translateY(-1px)}
-.btn.ghost{background:rgba(255,255,255,.03);color:var(--tx);border:1px solid var(--line2)}
-.btn.ghost:hover{border-color:var(--cyan);box-shadow:0 0 16px rgba(34,211,238,.25)}
-.btn.gold{background:linear-gradient(135deg,#ffd978,#ffb13d);color:#1d1200}
-.btn.sm{padding:7px 13px;font-size:12px}
-.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
-
-/* hero */
-.hero{padding:80px 0 24px}
-.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
-.hero h1{font-size:clamp(44px,8vw,92px);font-weight:700;line-height:.95}
-.hero h1 span{display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{max-width:48ch;color:var(--mut);font-size:18px;margin:20px 0 28px}
-.eyebrow{color:var(--cyan);margin-bottom:18px;display:block}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.hud{width:100%;max-width:340px;aspect-ratio:1;margin:auto;border-radius:50%;position:relative;border:1px solid var(--line2);box-shadow:inset 0 0 70px rgba(34,211,238,.16),0 0 50px rgba(34,211,238,.1)}
-.hud::before,.hud::after{content:"";position:absolute;inset:13%;border-radius:50%;border:1px dashed var(--line2);animation:spin 50s linear infinite}
-.hud::after{inset:30%;border-style:solid;border-color:rgba(61,255,160,.4);animation-direction:reverse}
-.hud span{position:absolute;inset:0;display:grid;place-items:center;font:700 72px 'Chakra Petch';background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-@keyframes spin{to{transform:rotate(360deg)}}
-.stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
-.stat b{display:block;font:700 34px 'Chakra Petch';background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat span{color:var(--mut)}
-.warn{background:rgba(255,207,90,.08);border:1px solid rgba(255,207,90,.4);color:var(--gold);padding:12px 16px;border-radius:var(--r);margin:16px 0}
-
-/* sections */
-section{padding:56px 0}
-.head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:24px}
-h2{font-size:clamp(28px,4.5vw,42px);font-weight:700}
-.sub{color:var(--mut);margin:8px 0 0}
-.cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:36px;align-items:start}
-.list{display:grid;gap:10px}
-.list>p.meta,.grid>p.meta{margin:0;padding:22px;border:1px dashed var(--line2);border-radius:var(--r);text-align:center}
-.row{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;position:relative;background:var(--panel);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 16px 22px;transition:border-color .2s}
-.row::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--grad);box-shadow:0 0 12px rgba(61,255,160,.6)}
-.row.me::before{background:linear-gradient(var(--gold),#ff9f43);box-shadow:0 0 12px rgba(255,207,90,.6)}
-.row:hover{border-color:var(--line2)}
-.who{font:700 19px 'Chakra Petch';letter-spacing:.02em}
-.meta{color:var(--mut);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
-.card{position:relative;background:var(--panel);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
-.card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--grad)}
-.card h3{font-size:22px;letter-spacing:.04em}
-.card .btn{margin-top:6px}
-
-/* painel (accordions) */
-.acc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px}
-.acc>summary{cursor:pointer;list-style:none;padding:16px 18px;font:700 15px 'Chakra Petch';letter-spacing:.1em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
-.acc>summary::-webkit-details-marker{display:none}
-.acc>summary::after{content:"+";color:var(--cyan);font-size:22px;line-height:1}
-.acc[open]>summary::after{content:"–"}
-.acc>.body{padding:0 18px 18px}
-.badge{font-size:.45em;color:var(--gold);vertical-align:middle;letter-spacing:.12em}
-
-/* ranking */
-.table-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
-table{width:100%;border-collapse:collapse;min-width:460px}
-th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}
-th{color:var(--mut);font:600 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase}
-tr:last-child td{border-bottom:0}
-td.pos{font:700 22px 'Chakra Petch';color:var(--mut);width:56px}
-tbody tr:nth-child(1) td.pos{color:var(--gold)}tbody tr:nth-child(2) td.pos{color:#cfd8e3}tbody tr:nth-child(3) td.pos{color:#e0955a}
-
-/* como funciona */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;counter-reset:s}
-.steps div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;counter-increment:s}
-.steps div::before{content:counter(s,decimal-leading-zero);display:block;font:700 34px 'Chakra Petch';background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}
-.steps b{display:block;font:700 16px 'Chakra Petch';letter-spacing:.04em;margin-bottom:4px}
-.steps span{color:var(--mut);font-size:15px}
-
-footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--mut);font-size:13px}
-footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;align-items:center}
-footer p{margin:0;max-width:64ch}
-
-/* formulários, dialogs, utilitários */
-dialog{background:#09121e;color:var(--tx);border:1px solid var(--line2);border-radius:14px;padding:26px;width:min(480px,92vw);max-height:90vh;overflow:auto;box-shadow:0 0 70px rgba(34,211,238,.2)}
-dialog::backdrop{background:rgba(2,5,9,.78);backdrop-filter:blur(3px)}
-dialog h3{font-size:26px;margin-bottom:14px}
-label{display:block;font:600 12px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
-input,select{width:100%;padding:11px 12px;background:rgba(2,6,12,.8);color:var(--tx);border:1px solid var(--line);border-radius:8px;font:16px Inter,sans-serif}
-input:focus,select:focus{outline:0;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
-input[type=checkbox]{width:auto;margin-right:8px}
-.chk{display:flex;align-items:flex-start;color:var(--tx);font:14px Inter;letter-spacing:0;text-transform:none}
-.acts{display:flex;gap:10px;margin-top:22px;justify-content:flex-end;flex-wrap:wrap}
-.copy{word-break:break-all;background:rgba(2,6,12,.8);border:1px solid var(--line);border-radius:8px;padding:11px;font:13px/1.4 ui-monospace,monospace;user-select:all}
-.big{font:700 42px 'Chakra Petch';background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.ar input{width:auto;min-width:0}.ar input.sc{width:64px;text-align:center}
-.pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}
-.rnd{margin:16px 0 8px;font:700 16px 'Chakra Petch';letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
-.mt{background:rgba(2,6,12,.7);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-bottom:6px;font-size:15px}
-#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--grad);color:#02130b;font-weight:700;padding:11px 20px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:50;box-shadow:0 0 30px rgba(34,211,238,.4)}
-#toast.err{background:var(--red);color:#fff;box-shadow:0 0 30px rgba(255,93,115,.4)}
-#toast.on{opacity:1}
-
-/* mobile */
-.tabbar{display:none}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hud{display:none}.cols{grid-template-columns:1fr;gap:48px}}
-@media(max-width:760px){
- nav{display:none}.row{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat{padding:12px}.stat b{font-size:24px}.stat span{font-size:12px}
- .tabbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;background:rgba(4,7,12,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
- .tabbar a{flex:1;text-align:center;padding:12px 4px;font:600 11px 'Chakra Petch';letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
- .tabbar a.on{color:var(--cyan)}
- body{padding-bottom:64px}#toast{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
- header .wrap{gap:10px}#user{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
-</style>
-</head>
-<body>
-<header><div class="wrap">
-<a class="logo" href="#topo"><i></i><span>X1<b>ARENA</b></span></a>
-<nav><a href="#desafios">Desafios</a><a href="#campeonatos">Campeonatos</a><a href="#sorteio">Sorteio</a><a href="#ranking">Ranking</a><a href="#como">Como funciona</a><a href="#painel" id="navpainel" hidden>Painel</a></nav>
-<button id="user" hidden></button>
-<button class="btn sm" id="auth">Entrar com Discord</button>
-</div></header>
-
-<main id="topo">
-<div class="hero"><div class="wrap">
-<div>
-<span class="eyebrow mono">EA FC 27 · Amistosos e campeonatos</span>
-<h1>Chama pro x1.<span>Prove no campo.</span></h1>
-<p>Marque amistosos, entre em campeonatos e suba no ranking. Tudo de graça, resultado confirmado pelos dois jogadores.</p>
-<div class="cta"><button class="btn" data-new>Criar desafio</button><a class="btn ghost" href="#campeonatos">Ver campeonatos</a></div>
-<div id="cfgwarn" class="warn" hidden>Falta configurar o Supabase: edite SUPABASE_URL e SUPABASE_KEY no script do index.html.</div>
-</div>
-<div class="hud" aria-hidden="true"><span>X1</span></div>
-<div class="stats">
-<div class="stat"><b id="stOpen">0</b><span>Desafios abertos</span></div>
-<div class="stat"><b id="stTour">0</b><span>Campeonatos ativos</span></div>
-<div class="stat"><b>Grátis</b><span>X1 e campeonatos</span></div>
-</div>
-</div></div>
-
-<section id="mine" hidden><div class="wrap">
-<div class="head"><div><span class="eyebrow mono">Sua área</span><h2>Meus jogos</h2><p class="sub">Jogue e informe o placar com o print.</p></div></div>
-<div class="list" id="minelist"></div>
-</div></section>
-
-<section id="painel" hidden><div class="wrap">
-<div class="head"><div><span class="eyebrow mono">Administração</span><h2>Painel <span class="badge" id="rolebadge"></span></h2><p class="sub" id="rolesub"></p></div></div>
-<details class="acc"><summary>Resultados dos amistosos</summary><div class="body"><div class="list" id="pr"></div></div></details>
-<details class="acc"><summary>Partidas de campeonato</summary><div class="body"><div class="list" id="pm"></div></div></details>
-<details class="acc"><summary>Campeonatos</summary><div class="body">
-<div class="list" id="ptor"></div>
-<form id="ftor" class="card" style="margin-top:14px"><div class="pf">
-<div><label for="tn">Nome</label><input id="tn" required minlength="3" maxlength="40"></div>
-<div><label for="tm">Vagas</label><select id="tm"><option>8</option><option selected>16</option><option>32</option></select></div>
-<div><label for="ts">Início</label><input id="ts" type="datetime-local" required></div>
-</div><div><button class="btn gold">Criar campeonato (mata-mata)</button></div></form>
-</div></details>
-<div id="ownerbox" hidden>
-<details class="acc"><summary>Equipe e jogadores</summary><div class="body">
-<div class="list" id="padm"></div>
-<form id="fadm" class="ar" style="margin-top:12px"><input id="admtag" placeholder="ID do jogador" required maxlength="24"><button class="btn sm">Adicionar admin</button></form>
-<label>Banir ou reativar jogador</label>
-<form id="fban" class="ar"><input id="bantag" placeholder="ID do jogador" required maxlength="24"><button class="btn ghost sm" value="1">Banir</button><button class="btn ghost sm" value="0">Reativar</button></form>
-</div></details>
-</div>
-</div></section>
-
-<section id="arena"><div class="wrap"><div class="cols">
-<div id="desafios">
-<div class="head"><div><span class="eyebrow mono">01 · Matchmaking</span><h2>Desafios abertos</h2><p class="sub">Aceite um desafio ou publique o seu.</p></div><button class="btn gold" data-new>Criar desafio</button></div>
-<div class="list" id="lista"></div>
-</div>
-<aside id="resultados">
-<div class="head"><div><span class="eyebrow mono">02 · Feed</span><h2>Resultados</h2></div></div>
-<div class="list" id="reslist"></div>
-</aside>
-</div></div></section>
-
-<section id="campeonatos"><div class="wrap">
-<div class="head"><div><span class="eyebrow mono">03 · Torneios</span><h2>Campeonatos</h2><p class="sub">Mata-mata. Inscrição gratuita.</p></div></div>
-<div class="grid" id="torneios"></div>
-</div></section>
-
-<section id="sorteio"><div class="wrap">
-<div class="head"><div><span class="eyebrow mono">EA FC 27</span><h2>Sorteio de times</h2><p class="sub">Um nome por linha. Ninguém recebe time repetido.</p></div></div>
-<div class="card"><div class="pf">
-<div><label for="st">Tipo</label><select id="st"><option value="c">Clubes</option><option value="n">Seleções</option></select></div>
-<div><label for="sg">Categoria</label><select id="sg"><option value="m">Masculino</option><option value="f">Feminino</option></select></div>
-<div><label for="se">Estrelas</label><select id="se"><option value="">Todas</option><option>5</option><option>4.5</option><option>4</option></select></div>
-</div><label for="sj">Jogadores</label><textarea id="sj" rows="4" style="width:100%;font:16px Inter;padding:10px"></textarea>
-<div class="acts"><button class="btn" id="sgo">Sortear</button></div><div id="sres"></div></div>
-<details class="acc"><summary>Ver times por estrelas</summary><div class="body" id="slist"></div></details>
-</div></section>
-
-<section id="ranking"><div class="wrap">
-<div class="head"><div><span class="eyebrow mono">04 · Ladder</span><h2>Ranking</h2><p class="sub">Amistosos dos últimos 30 dias.</p></div></div>
-<div class="table-wrap"><table><thead><tr><th>#</th><th>Jogador</th><th>Plataforma</th><th>Jogos</th><th>Vitórias</th></tr></thead><tbody id="rank"></tbody></table></div>
-</div></section>
-
-<section id="como"><div class="wrap">
-<div class="head"><div><span class="eyebrow mono">05 · Passo a passo</span><h2>Como funciona</h2></div></div>
-<div class="steps">
-<div><b>Entre com Discord</b><span>Informe seu ID da EA e a plataforma no perfil.</span></div>
-<div><b>Crie ou aceite</b><span>Escolha o horário.</span></div>
-<div><b>Jogue e informe</b><span>Os dois enviam placar e print. Se baterem, o resultado sai na hora.</span></div>
-<div><b>Sorteie os times</b><span>Divergências de placar são decididas pela moderação.</span></div>
-</div>
-</div></section>
+body{margin:0;background:#06101a;color:#e7f0f8;font:16px/1.5 system-ui,sans-serif}
+header,main{max-width:900px;margin:auto;padding:16px}header,.l{display:flex;gap:8px;flex-wrap:wrap;align-items:center}h1{margin:0 auto 0 0;color:#3dffa0}
+button,input,select,textarea{font:inherit;padding:9px 12px;border-radius:8px;border:1px solid #27455f;background:#0c1b2a;color:inherit}
+button{cursor:pointer}button.on,.go{background:#22d3ee;color:#02131b;font-weight:700}
+.card{background:#0b1826;border:1px solid #1d3448;border-radius:12px;padding:16px;margin:12px 0}
+textarea{width:100%;box-sizing:border-box}.sc{width:64px}.j{padding:6px 0;border-bottom:1px solid #1d3448}
+.x{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:5px 8px;text-align:left}[hidden]{display:none!important}
+</style></head><body>
+<header><h1>P.A CAMPI</h1><span id="eu"></span><button id="auth">Entrar com Discord</button></header>
+<main>
+<nav class="l"><button data-t="camp" class="on">Campeonatos</button><button data-t="sorteio">Sorteio de times</button><button data-t="adm" id="badm" hidden>Admin</button></nav>
+<p id="msg"></p>
+<section id="perfil" class="card l" hidden><input id="gt" placeholder="Seu ID no EA FC" maxlength="24"><select id="pl"><option>PS5</option><option>Xbox</option><option>PC</option></select><label><input type="checkbox" id="ad"> Tenho 18 anos ou mais</label><button class="go" id="salvar">Salvar perfil</button></section>
+<section id="camp"></section>
+<section id="sorteio" hidden><div class="card"><div class="l">
+<select id="st"><option value="c">Clubes</option><option value="n">Seleções</option></select>
+<select id="sg"><option value="m">Masculino</option><option value="f">Feminino</option></select>
+<select id="se"><option value="">Todas as estrelas</option></select></div>
+<p><textarea id="sj" rows="4" placeholder="Jogadores, um por linha"></textarea></p><button class="go" id="sgo">Sortear</button><div id="sres"></div></div>
+<details class="card"><summary>Ver times por estrelas</summary><div id="slist"></div></details>
+<details class="card"><summary>Importar mais clubes</summary><p>Cole a tabela de times (nome e nota em cada linha). Fica salvo neste navegador.</p><textarea id="imp" rows="5"></textarea><button id="bimp">Importar</button></details></section>
+<section id="adm" hidden><div class="card l"><input id="tn" placeholder="Nome do campeonato" maxlength="40">
+<select id="tv"><option>6</option><option>8</option><option>10</option><option>12</option><option selected>16</option><option>32</option></select>
+<select id="tf"><option value="mata">Mata-mata</option><option value="liga">Pontos corridos (turno)</option><option value="liga2">Pontos corridos (ida e volta)</option><option value="grupos">Grupos + mata-mata</option></select>
+<button class="go" id="criar">Criar campeonato</button></div></section>
 </main>
-
-<footer><div class="wrap">
-<a class="logo" href="#topo"><i></i><span>X1<b>ARENA</b></span></a>
-<p>Plataforma independente, sem vínculo com a EA Sports. Somente maiores de 18 anos.</p>
-</div></footer>
-
-<nav class="tabbar" aria-label="Navegação">
-<a href="#desafios">Desafios</a><a href="#campeonatos">Torneios</a><a href="#sorteio">Sorteio</a><a href="#ranking">Ranking</a><a href="#painel" id="tabpainel" hidden>Painel</a>
-</nav>
-
-<dialog id="dnew"><form method="dialog" id="fnew">
-<h3>Novo desafio</h3>
-<label for="hr">Data e horário</label><input id="hr" type="datetime-local" required>
-<div class="acts"><button class="btn ghost" value="x" formnovalidate>Cancelar</button><button class="btn" value="ok">Publicar desafio</button></div>
-</form></dialog>
-
-<dialog id="dprof"><form method="dialog" id="fprof">
-<h3>Complete seu perfil</h3>
-<label for="gt">Seu ID / gamertag no EA FC</label><input id="gt" required minlength="3" maxlength="24">
-<label for="pl">Plataforma</label><select id="pl"><option>PS5</option><option>Xbox</option><option>PC</option></select>
-<label class="chk"><span><input type="checkbox" id="adult" required></span><span>Tenho 18 anos ou mais e aceito as regras da plataforma.</span></label>
-<div class="acts"><button class="btn" value="ok">Salvar perfil</button></div>
-</form></dialog>
-
-<dialog id="dres"><form id="fres">
-<h3>Informar resultado</h3><p class="meta" id="resinfo"></p>
-<label for="rme">Seus gols</label><input id="rme" type="number" min="0" max="99" required>
-<label for="rop">Gols do adversário</label><input id="rop" type="number" min="0" max="99" required>
-<label for="rfile">Print do placar final</label><input id="rfile" type="file" accept="image/*" required>
-<div class="acts"><button class="btn ghost" type="button" id="rcancel">Cancelar</button><button class="btn" id="rok">Enviar resultado</button></div>
-</form></dialog>
-
-<dialog id="dbr"><h3 id="brt"></h3><div id="brb"></div><div class="acts"><button class="btn ghost" id="brx">Fechar</button></div></dialog>
-
-<dialog id="dme"><h3>Minha conta</h3>
-<p class="meta">Conta conectada pelo Discord.</p>
-<div class="acts"><button class="btn ghost" id="mex">Fechar</button></div>
-</dialog>
-<div id="toast" role="status"></div>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-var SUPABASE_URL = 'https://fmfvauthwmeaxecrxngy.supabase.co';
-var SUPABASE_KEY = 'sb_publishable_eZfrl5GYhC54DWSksLNdRQ_Y4DtEIFQ';
+var sb=supabase.createClient('https://fmfvauthwmeaxecrxngy.supabase.co','sb_publishable_eZfrl5GYhC54DWSksLNdRQ_Y4DtEIFQ');
+var $=function(s){return document.querySelector(s)},me=null,perfil=null,dono=false,nomes={};
+var FMT={mata:'Mata-mata',liga:'Pontos corridos',liga2:'Ida e volta',grupos:'Grupos + mata-mata'};
+function mk(t,x,p,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;if(p)p.appendChild(e);return e}
+function msg(t){$('#msg').textContent=t||''}
+function nm(i){return i?nomes[i]||'Jogador':'folga'}
+document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-t]').forEach(function(o){o.className=o===b?'on':'';$('#'+o.dataset.t).hidden=o!==b})}});
 
-var $=function(s){return document.querySelector(s)};
-var sb=null,me=null,profile=null,role=null,names={},cfg={},myrep={},tours=[],entries=[];
-function toast(t,err){var e=$('#toast');e.textContent=t;e.className='on'+(err?' err':'');setTimeout(function(){e.className=''},3600)}
-function money(c){return 'R$ '+(c/100).toFixed(2).replace('.',',')}
-function when(d){return new Date(d).toLocaleString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
-function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
-function nm(id){return names[id]||'Jogador'}
-function rname(r,t){return r===t?'Final':r===t-1?'Semifinal':r===t-2?'Quartas de final':'Rodada '+r}
-var STATUS={accepted:'Aceito',paid:'Pronto para jogar',played:'Aguardando o placar do adversário',disputed:'Placares diferentes: um admin vai decidir'};
-async function fetchNames(ids){
- var need=ids.filter(function(i,k){return i&&!names[i]&&ids.indexOf(i)===k});
- if(!need.length)return;
- var p=await sb.from('x1_profiles').select('id,gamertag').in('id',need);
- (p.data||[]).forEach(function(x){names[x.id]=x.gamertag});
-}
-async function act(fn,args,ok){
- var x=await sb.rpc(fn,args);
- if(x.error){toast(x.error.message,true);return null}
- toast(ok);load();return x;
-}
+function rodizio(ids,g,volta){var a=ids.slice(),r=[];if(a.length%2)a.push(null);var n=a.length;
+ for(var k=0;k<n-1;k++){for(var i=0;i<n/2;i++)if(a[i]&&a[n-1-i])r.push({r:k+1,g:g,a:a[i],b:a[n-1-i]});a.splice(1,0,a.pop())}
+ if(volta)r=r.concat(r.map(function(j){return{r:j.r+n-1,g:g,a:j.b,b:j.a}}));return r}
+function chave(ids,r){var tam=1;while(tam<ids.length)tam*=2;var f=tam-ids.length,o=[],i=0;
+ for(;i<f;i++)o.push({r:r,g:'M',a:ids[i],b:null});
+ for(;i<ids.length;i+=2)o.push({r:r,g:'M',a:ids[i],b:ids[i+1]});return o}
+function gerar(c){var ids=c.jogadores.slice().sort(function(){return Math.random()-.5});
+ if(c.formato==='mata')return chave(ids,1);
+ if(c.formato!=='grupos')return rodizio(ids,'L',c.formato==='liga2');
+ var q=c.vagas>16?8:c.vagas>12?4:2,o=[];
+ for(var g=0;g<q;g++)o=o.concat(rodizio(ids.filter(function(_,i){return i%q===g}),String.fromCharCode(65+g)));return o}
+function tabela(js){var t={};js.forEach(function(j){[j.a,j.b].forEach(function(i){t[i]=t[i]||{id:i,p:0,j:0,v:0,s:0,g:0}})});
+ js.forEach(function(j){if(j.x==null)return;[[j.a,j.x,j.y],[j.b,j.y,j.x]].forEach(function(l){var e=t[l[0]];e.j++;e.s+=l[1]-l[2];e.g+=l[1];if(l[1]>l[2]){e.p+=3;e.v++}else if(l[1]===l[2])e.p++})});
+ return Object.values(t).sort(function(a,b){return b.p-a.p||b.v-a.v||b.s-a.s||b.g-a.g})}
+function venc(j){return !j.b?j.a:j.x>j.y?j.a:j.b}
+function avancar(c){var js=c.jogos;if(js.some(function(j){return j.b&&j.x==null}))return;
+ var m=js.filter(function(j){return j.g==='M'});
+ if(m.length){var r=Math.max.apply(null,m.map(function(j){return j.r})),w=m.filter(function(j){return j.r===r}).map(venc);
+  if(w.length===1)c.status='fim';else c.jogos=js.concat(chave(w,r+1));return}
+ if(c.formato!=='grupos'){c.status='fim';return}
+ var gs=[...new Set(js.map(function(j){return j.g}))].sort().map(function(g){return tabela(js.filter(function(j){return j.g===g}))}),p=[],s=[];
+ for(var i=0;i<gs.length;i+=2){p.push(gs[i][0].id,gs[i+1][1].id);s.push(gs[i+1][0].id,gs[i][1].id)}
+ c.jogos=js.concat(chave(p.concat(s),Math.max.apply(null,js.map(function(j){return j.r}))+1))}
+async function gravar(c){var r=await sb.from('pa_camp').update({status:c.status,jogos:c.jogos}).eq('id',c.id);msg(r.error&&r.error.message);load()}
 
-/* ===== Sorteio ===== */
+function desenhar(c){var d=mk('div',null,$('#camp'),'card');mk('h3',c.nome,d);
+ mk('div',FMT[c.formato]+' · '+c.jogadores.length+'/'+c.vagas+' jogadores · '+{aberto:'inscrições abertas',andamento:'em andamento',fim:'encerrado'}[c.status],d);
+ if(c.status==='aberto'){mk('div',c.jogadores.map(nm).join(', '),d);
+  if(me&&c.jogadores.indexOf(me.id)<0&&c.jogadores.length<c.vagas)mk('button','Inscrever-se',d,'go').onclick=async function(){var r=await sb.rpc('pa_entrar',{p_id:c.id});msg(r.error&&r.error.message);load()};
+  if(dono&&c.jogadores.length===c.vagas)mk('button','Sortear confrontos',d,'go').onclick=function(){c.jogos=gerar(c);c.status='andamento';gravar(c)};
+  return}
+ var det=mk('details',null,d);mk('summary','Jogos e classificação',det);
+ [...new Set(c.jogos.filter(function(j){return j.g!=='M'}).map(function(j){return j.g}))].sort().forEach(function(g){
+  mk('h4',g==='L'?'Classificação':'Grupo '+g,det);var t=mk('table',null,mk('div',null,det,'x'));
+  [['Jogador','Pts','J','V','SG']].concat(tabela(c.jogos.filter(function(j){return j.g===g})).map(function(e){return[nm(e.id),e.p,e.j,e.v,e.s]})).forEach(function(l){var tr=mk('tr',null,t);l.forEach(function(v){mk('td',v,tr)})})});
+ var ult=Math.max.apply(null,c.jogos.map(function(j){return j.r}));
+ c.jogos.forEach(function(j){var l=mk('div',null,det,'j'),f=j.g==='M'?'Mata-mata '+j.r:(j.g==='L'?'':'Grupo '+j.g+' ')+'Rodada '+j.r;
+  mk('span',f+': '+nm(j.a)+(j.x!=null?' '+j.x+' x '+j.y+' ':' x ')+nm(j.b)+' ',l);
+  var temMata=c.jogos.some(function(k){return k.g==='M'});
+  if(dono&&j.b&&(temMata?j.g==='M'&&j.r===ult:true)&&(c.status==='andamento'||(c.formato!=='mata'&&c.formato!=='grupos'))){
+   var a=mk('input',null,l,'sc'),b=mk('input',null,l,'sc');a.type=b.type='number';a.min=b.min=0;
+   mk('button','Salvar',l).onclick=function(){var x=+a.value,y=+b.value;if(a.value===''||b.value==='')return msg('Informe os dois placares');if(j.g==='M'&&x===y)return msg('No mata-mata precisa ter vencedor (inclua os pênaltis)');j.x=x;j.y=y;avancar(c);gravar(c)}}});
+ if(c.status==='fim'){var m=c.jogos.filter(function(j){return j.g==='M'}),w=m.length?venc(m[m.length-1]):tabela(c.jogos)[0].id;mk('b','Campeão: '+nm(w),d)}}
+async function load(){var r=await sb.from('pa_camp').select('*').order('criado',{ascending:false});if(r.error)return msg(r.error.message);
+ var ids=r.data.flatMap(function(c){return c.jogadores});
+ if(ids.length){var p=await sb.from('x1_profiles').select('id,gamertag').in('id',ids);(p.data||[]).forEach(function(x){nomes[x.id]=x.gamertag})}
+ $('#camp').textContent='';if(!r.data.length)mk('p','Nenhum campeonato ainda.',$('#camp'));r.data.forEach(desenhar)}
+async function sessao(s){me=s?s.user:null;perfil=null;dono=false;
+ if(me){perfil=(await sb.from('x1_profiles').select('*').eq('id',me.id).maybeSingle()).data;dono=(await sb.rpc('x1_my_role')).data==='owner'}
+ $('#auth').textContent=me?'Sair':'Entrar com Discord';$('#eu').textContent=perfil?perfil.gamertag:'';$('#perfil').hidden=!me||!!perfil;$('#badm').hidden=!dono;load()}
+$('#auth').onclick=async function(){if(me)return sb.auth.signOut();var r=await sb.auth.signInWithOAuth({provider:'discord',options:{redirectTo:location.origin+location.pathname}});if(r.error)msg(r.error.message)};
+$('#salvar').onclick=async function(){if(!$('#ad').checked||$('#gt').value.trim().length<3)return msg('Preencha o ID e confirme a idade');
+ var r=await sb.from('x1_profiles').insert({id:me.id,gamertag:$('#gt').value.trim(),platform:$('#pl').value,adult_confirmed:true});if(r.error)return msg(r.error.message);sessao({user:me})};
+$('#criar').onclick=async function(){var r=await sb.from('pa_camp').insert({nome:$('#tn').value.trim(),vagas:+$('#tv').value,formato:$('#tf').value});msg(r.error?r.error.message:'Campeonato criado');load()};
+
 var TIMES=[];
 function add(tipo,est,txt,g){txt.split('|').forEach(function(n){var f=n[0]==='*';TIMES.push({t:tipo,g:g||(f?'f':'m'),e:est,n:f?n.slice(1):n})})}
 add('c','5',"*Manchester City|Bayern Munich|FC Barcelona|Paris Saint-Germain|Real Madrid|*Arsenal|*FC Barcelona|Liverpool|Manchester City|Arsenal|*OL Lyonnes|*Chelsea|Lombardia FC|Borussia Dortmund|Manchester United|*Real Madrid|AS Roma|Atlético de Madrid|Bayer Leverkusen|Chelsea|Galatasaray|*Kansas City Current|*London City|*Manchester United|Newcastle United|*PSG|SSC Napoli|Tottenham");
@@ -312,358 +99,19 @@ add('c','4.5',"*Atlético de Madrid|*Gotham FC|SL Benfica|Athletic Club|Brentfor
 add('c','4',"AS Monaco|Ajax|Al Ahli|Beşiktaş|Bologna|*Brighton|Osasuna|Alavés|Eintracht Frankfurt|Augsburg|Feyenoord|Fulham|Lyon|Paris FC|*Portland Thorns|Lens|River Plate|*San Diego Wave|Torino|*Tottenham|*Utah Royals|*Angel City|*Aston Villa|*Boston Legacy|Burnley|Chicago Fire|Getafe|*Liverpool|Marseille|*Real Sociedad|Braga|*Seattle Reign|Sevilla|Valencia|Werder Bremen|Al Qadsiah|Mönchengladbach|Celtic|*Houston Dash|Inter Miami|Lech Poznań|*Marseille|Palermo|Sassuolo|Schalke 04|Southampton|Brest|*Strasbourg|Wolverhampton|Fiorentina|AZ|*Athletic Club|*Bay FC|Belgrano|Boca Juniors|Cagliari|Coventry City|*Denver Summit|Estudiantes|*Fleury|Girona|Genk|LAFC|*North Carolina Courage|Nice|*Deportivo|Mallorca|*Racing Louisville|Strasbourg|Almería|Vélez Sarsfield|Vancouver Whitecaps");
 add('n','5',"França|Espanha|Inglaterra|Portugal|Alemanha|Brasil|Argentina|Holanda|Itália|Bélgica",'m');
 add('n','',"Alemanha|Argentina|Brasil|Canadá|Dinamarca|Escócia|Espanha|Estados Unidos|Finlândia|França|Holanda|Inglaterra|Islândia|México|Noruega|Polônia|Portugal|Suécia",'f');
-function filtrados(){var t=$('#st').value,g=$('#sg').value,e=$('#se').value;return TIMES.filter(function(x){return x.t===t&&x.g===g&&(!e||x.e===e)})}
-function stars(x){return x.e?x.e.replace('.',',')+' ★':'sem nota'}
-function listar(){var l=$('#slist');l.textContent='';var f=filtrados();if(!f.length)l.appendChild(mk('p','meta','Nenhum time nesse filtro.'));f.forEach(function(x){l.appendChild(mk('div','mt',stars(x)+' · '+x.n))})}
+
+function lerImport(txt){txt.split('\n').forEach(function(l){var m=l.replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\|/g,' ').trim().match(/^(?:\d+\s+)?(.+?)\s+([0-5][.,][05])\s*★?$/);if(!m)return;
+ var f=m[1].indexOf('(W)')===0,n=m[1].replace('(W)','').trim(),g=f?'f':'m';
+ if(!TIMES.some(function(t){return t.t==='c'&&t.g===g&&t.n===n}))TIMES.push({t:'c',g:g,n:n,e:String(+m[2].replace(',','.'))})})}
+try{lerImport(localStorage.getItem('pa_times')||'')}catch(e){}
+function filtrados(){return TIMES.filter(function(x){return x.t===$('#st').value&&x.g===$('#sg').value&&(!$('#se').value||x.e===$('#se').value)}).sort(function(a,b){return (b.e||0)-(a.e||0)||a.n.localeCompare(b.n)})}
+function est(x){return x.e?x.e.replace('.',',')+' ★':'sem nota'}
+function listar(){$('#slist').textContent='';var f=filtrados();mk('p',f.length+' times',$('#slist'));f.forEach(function(x){mk('div',est(x)+' · '+x.n,$('#slist'),'j')})}
+['5','4.5','4','3.5','3','2.5','2'].forEach(function(v){mk('option',v,$('#se')).value=v});
 ['#st','#sg','#se'].forEach(function(i){$(i).onchange=listar});listar();
-$('#sgo').onclick=function(){
- var j=$('#sj').value.split('\n').map(function(n){return n.trim()}).filter(Boolean),f=filtrados(),r=$('#sres');
- if(!j.length)return toast('Digite os nomes dos jogadores',true);
- if(j.length>f.length)return toast('Só há '+f.length+' times nesse filtro',true);
- r.textContent='';
- j.forEach(function(n){var x=f.splice(Math.floor(Math.random()*f.length),1)[0];r.appendChild(mk('div','mt',n+': '+x.n+' ('+stars(x)+')'))});
-};
-
-/* ===== Início ===== */
-if(SUPABASE_URL.indexOf('COLE')===0){$('#cfgwarn').hidden=false}
-else{sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);init()}
-async function init(){
- var q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.slice(1));
- var falha=q.get('error_description')||h.get('error_description');
- if(falha)toast('Erro no login: '+falha,true);
- var r=await sb.auth.getSession();await setSession(r.data.session);
- sb.auth.onAuthStateChange(function(e,s){if(e!=='INITIAL_SESSION')setTimeout(function(){setSession(s)},0)});
- sb.channel('x1').on('postgres_changes',{event:'*',schema:'public',table:'x1_challenges'},load).subscribe();
-}
-async function setSession(s){
- me=s?s.user:null;profile=null;role=null;cfg={};
- if(me){
-  var p=await sb.from('x1_profiles').select('*').eq('id',me.id).maybeSingle();
-  profile=p.data;
-  var rr=await sb.rpc('x1_my_role');role=rr.error?null:rr.data;
-  var c=await sb.from('x1_settings').select('*');(c.data||[]).forEach(function(x){cfg[x.key]=x.value});
-  if(!profile)$('#dprof').showModal();
- }
- $('#auth').textContent=me?'Sair':'Entrar com Discord';
- $('#user').hidden=!profile;$('#user').textContent=profile?profile.gamertag:'';
- load();
-}
-$('#auth').onclick=async function(){
- if(!sb)return toast('Configure o Supabase primeiro',true);
- if(me){await sb.auth.signOut();return}
- var r=await sb.auth.signInWithOAuth({provider:'discord',options:{redirectTo:location.origin+location.pathname}});
- if(r.error)toast('Não foi possível entrar: '+r.error.message,true);
-};
-document.querySelectorAll('[data-new]').forEach(function(b){b.onclick=function(){
- if(!sb)return toast('Configure o Supabase primeiro',true);
- if(!me)return toast('Entre com Discord para criar um desafio',true);
- if(!profile)return $('#dprof').showModal();
- $('#dnew').showModal()}});
-$('#fprof').addEventListener('submit',async function(e){
- if(!e.submitter||e.submitter.value!=='ok')return;
- var md=me.user_metadata||{};
- var r=await sb.from('x1_profiles').insert({id:me.id,gamertag:$('#gt').value.trim(),platform:$('#pl').value,discord:md.full_name||md.name||null,adult_confirmed:$('#adult').checked});
- if(r.error)return toast(r.error.code==='23505'?'Esse ID já está em uso':'Erro ao salvar: '+r.error.message,true);
- toast('Perfil salvo');setSession((await sb.auth.getSession()).data.session);
-});
-$('#fnew').addEventListener('submit',async function(e){
- if(!e.submitter||e.submitter.value!=='ok')return;
- var r=await sb.from('x1_challenges').insert({creator_id:me.id,platform:profile.platform,scheduled_at:new Date($('#hr').value).toISOString(),entry_cents:200});
- if(r.error)return toast('Erro ao criar: '+r.error.message,true);
- toast('Desafio publicado');load();
-});
-
-/* ===== Conta ===== */
-$('#user').onclick=function(){$('#dme').showModal()};
-$('#mex').onclick=function(){$('#dme').close()};
-
-/* ===== Resultado enviado pelo jogador ===== */
-var resCtx=null;
-function shrink(file){return new Promise(function(res,rej){
- var img=new Image();
- img.onload=function(){var s=Math.min(1,1280/Math.max(img.width,img.height)),c=document.createElement('canvas');
-  c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-  c.toBlob(function(b){b?res(b):rej(new Error('Imagem inválida'))},'image/jpeg',0.72)};
- img.onerror=function(){rej(new Error('Imagem inválida'))};img.src=URL.createObjectURL(file)})}
-function openRes(c,other){resCtx=c;$('#resinfo').textContent='x1 contra '+nm(other)+' · '+when(c.scheduled_at);$('#fres').reset();$('#dres').showModal()}
-$('#rcancel').onclick=function(){$('#dres').close()};
-$('#fres').addEventListener('submit',async function(e){
- e.preventDefault();var b=$('#rok');b.disabled=true;
- try{
-  var blob=await shrink($('#rfile').files[0]);
-  var path=me.id+'/'+resCtx.id+'-'+Date.now()+'.jpg';
-  var up=await sb.storage.from('provas').upload(path,blob,{contentType:'image/jpeg'});
-  if(up.error)throw up.error;
-  var x=await sb.rpc('x1_report_result',{p_id:resCtx.id,p_my:parseInt($('#rme').value,10),p_opp:parseInt($('#rop').value,10),p_proof:path});
-  if(x.error)throw x.error;
-  $('#dres').close();toast('Resultado enviado');load();
- }catch(err){toast(err.message||'Erro ao enviar',true)}
- b.disabled=false;
-});
-
-/* ===== Listas principais ===== */
-async function load(){
- if(!sb)return;
- var r=await sb.from('x1_challenges').select('*').in('status',['open','accepted','paid','played','disputed']).order('scheduled_at').limit(100);
- var rows=r.data||[],ids=[];
- rows.forEach(function(c){ids.push(c.creator_id);if(c.opponent_id)ids.push(c.opponent_id)});
- await fetchNames(ids);
- myrep={};
- if(me){
-  var q=await sb.from('x1_match_reports').select('challenge_id').eq('reporter_id',me.id);
-  (q.data||[]).forEach(function(x){myrep[x.challenge_id]=1});
- }
- renderOpen(rows);renderMine(rows);
- await loadTournaments();
- await renderPanel(rows);
- loadResults();loadRanking();
-}
-function renderOpen(rows){
- var l=$('#lista');l.textContent='';
- var open=rows.filter(function(c){return c.status==='open'});$('#stOpen').textContent=open.length;
- if(!open.length)l.appendChild(mk('p','meta','Nenhum desafio aberto. Crie o primeiro.'));
- open.forEach(function(c){
-  var mine=me&&c.creator_id===me.id;
-  var row=mk('div','row'+(mine?' me':'')),a=mk('div');
-  a.appendChild(mk('div','who',nm(c.creator_id)));
-  a.appendChild(mk('div','meta',c.platform+' · '+when(c.scheduled_at)));
-  row.appendChild(a);
-  var b=mk('button','btn'+(mine?' ghost':''),mine?'Cancelar desafio':'Aceitar desafio');
-  b.onclick=async function(){
-   if(!me)return toast('Entre com Discord primeiro',true);
-   if(!profile)return $('#dprof').showModal();
-   b.disabled=true;
-   var x=await sb.rpc(mine?'x1_cancel_challenge':'x1_accept_challenge',{p_id:c.id});
-   if(x.error){b.disabled=false;return toast(x.error.message,true)}
-   toast(mine?'Desafio cancelado':'Desafio aceito. Veja em Meus jogos.');load();
-  };
-  row.appendChild(b);l.appendChild(row);
- });
-}
-function renderMine(rows){
- var m=$('#minelist');m.textContent='';
- var my=me?rows.filter(function(c){return c.status!=='open'&&(c.creator_id===me.id||c.opponent_id===me.id)}):[];
- $('#mine').hidden=!my.length;
- my.forEach(function(c){
-  var other=c.creator_id===me.id?c.opponent_id:c.creator_id;
-  var row=mk('div','row me'),a=mk('div');
-  a.appendChild(mk('div','who','x1 contra '+nm(other)));
-  a.appendChild(mk('div','meta',c.platform+' · '+when(c.scheduled_at)+' · '+(STATUS[c.status]||c.status)));
-  row.appendChild(a);
-  if(c.status==='paid'||c.status==='played'){
-   if(!myrep[c.id]){var r=mk('button','btn gold','Informar resultado');r.onclick=function(){openRes(c,other)};row.appendChild(r)}
-   else row.appendChild(mk('span','meta','Você já informou o resultado'));
-  }
-  m.appendChild(row);
- });
-}
-async function loadResults(){
- var r=await sb.from('x1_challenges').select('*').eq('status','done').order('finished_at',{ascending:false}).limit(8);
- var rows=r.data||[],ids=[];
- rows.forEach(function(c){ids.push(c.creator_id,c.opponent_id)});
- await fetchNames(ids);
- var l=$('#reslist');l.textContent='';
- if(!rows.length)l.appendChild(mk('p','meta','Ainda não há resultados publicados.'));
- rows.forEach(function(c){
-  var row=mk('div','row'),d=mk('div');
-  d.appendChild(mk('div','who',nm(c.creator_id)+' '+c.creator_score+' x '+c.opponent_score+' '+nm(c.opponent_id)));
-  d.appendChild(mk('div','meta',c.winner_id?'Vencedor: '+nm(c.winner_id):'Empate'));
-  row.appendChild(d);l.appendChild(row);
- });
-}
-async function loadRanking(){
- var r=await sb.rpc('x1_ranking');var t=$('#rank');t.textContent='';
- var d=r.data||[];
- if(!d.length){var tr=mk('tr'),td=mk('td','meta','Ainda sem partidas finalizadas.');td.colSpan=5;tr.appendChild(td);t.appendChild(tr)}
- d.forEach(function(x,i){var tr=mk('tr');tr.appendChild(mk('td','pos',String(i+1)));tr.appendChild(mk('td','',x.gamertag));tr.appendChild(mk('td','',x.platform));tr.appendChild(mk('td','',String(x.games)));tr.appendChild(mk('td','',String(x.wins)));t.appendChild(tr)});
-}
-
-/* ===== Campeonatos ===== */
-async function loadTournaments(){
- var r=await sb.from('x1_tournaments').select('*').in('status',['open','running','finished']).order('starts_at',{ascending:false}).limit(12);
- tours=r.data||[];$('#stTour').textContent=tours.filter(function(t){return t.status!=='finished'}).length;
- var e=await sb.from('x1_tournament_entries').select('*');entries=e.data||[];
- var ids=[];tours.forEach(function(t){if(t.winner_id)ids.push(t.winner_id)});await fetchNames(ids);
- var g=$('#torneios');g.textContent='';
- if(!tours.length)g.appendChild(mk('p','meta','Nenhum campeonato por enquanto.'));
- tours.forEach(function(t){
-  var paid=entries.filter(function(x){return x.tournament_id===t.id&&x.paid}).length;
-  var mine=me?entries.filter(function(x){return x.tournament_id===t.id&&x.user_id===me.id})[0]:null;
-  var c=mk('div','card');c.appendChild(mk('h3','',t.name));
-  c.appendChild(mk('div','meta','Mata-mata · '+t.max_players+' vagas · '+when(t.starts_at)));
-  c.appendChild(mk('div','meta','Grátis · '+paid+' de '+t.max_players+' inscritos'));
-  if(t.status==='finished')c.appendChild(mk('div','meta','Campeão: '+nm(t.winner_id)));
-  if(t.status==='open'){
-   var b;
-   if(mine){b=mk('button','btn ghost','Inscrito');b.disabled=true}
-   else{
-    b=mk('button','btn','Inscrever-se grátis');
-    b.onclick=async function(){
-     if(!me)return toast('Entre com Discord primeiro',true);
-     if(!profile)return $('#dprof').showModal();
-     var x=await sb.rpc('x1_join_tournament',{p_id:t.id});
-     if(x.error)return toast(x.error.message,true);
-     toast('Inscrição confirmada');load();
-    };
-   }
-   c.appendChild(b);
-  }else{
-   var v=mk('button','btn ghost','Ver chaveamento');v.onclick=function(){openBracket(t)};c.appendChild(v);
-  }
-  g.appendChild(c);
- });
-}
-async function openBracket(t){
- var r=await sb.from('x1_tournament_matches').select('*').eq('tournament_id',t.id).order('round').order('slot');
- var ms=r.data||[],ids=[];ms.forEach(function(m){ids.push(m.player1,m.player2)});await fetchNames(ids);
- $('#brt').textContent=t.name;var b=$('#brb');b.textContent='';
- var last=0;
- ms.forEach(function(m){
-  if(m.round!==last){last=m.round;b.appendChild(mk('div','rnd',rname(m.round,t.rounds)))}
-  var txt;
-  if(m.bye)txt=nm(m.player1)+' avança (folga)';
-  else if(!m.player1||!m.player2)txt=(m.player1?nm(m.player1):'A definir')+' x '+(m.player2?nm(m.player2):'A definir');
-  else txt=nm(m.player1)+(m.winner_id?' '+m.score1+' x '+m.score2+' ':' x ')+nm(m.player2);
-  b.appendChild(mk('div','mt',txt));
- });
- $('#dbr').showModal();
-}
-$('#brx').onclick=function(){$('#dbr').close()};
-
-/* ===== Painel ===== */
-async function renderPanel(rows){
- $('#painel').hidden=!role;$('#navpainel').hidden=!role;$('#tabpainel').hidden=!role;
- if(!role)return;
- var ae=document.activeElement;
- if(ae&&ae.tagName==='INPUT'&&$('#painel').contains(ae))return;
- var owner=role==='owner';
- $('#rolebadge').textContent=owner?'· Admin principal':'· Admin';
- $('#rolesub').textContent=owner?'Você controla os jogos e a equipe.':'Você decide resultados e cria campeonatos.';
-
- var pl=rows.filter(function(c){return c.status==='paid'||c.status==='played'||c.status==='disputed'});
- var reps={};
- if(pl.length){var rq=await sb.from('x1_match_reports').select('*').in('challenge_id',pl.map(function(c){return c.id}));(rq.data||[]).forEach(function(x){(reps[x.challenge_id]=reps[x.challenge_id]||[]).push(x)})}
- var pr=$('#pr');pr.textContent='';
- if(!pl.length)pr.appendChild(mk('p','meta','Nenhum amistoso aguardando resultado.'));
- pl.forEach(function(c){
-  var row=mk('div','row'),a=mk('div');
-  a.appendChild(mk('div','who',nm(c.creator_id)+' x '+nm(c.opponent_id)));
-  a.appendChild(mk('div','meta',when(c.scheduled_at)+' · '+(STATUS[c.status]||c.status)));
-  (reps[c.id]||[]).forEach(function(rp){
-   var line=mk('div','meta',nm(rp.reporter_id)+' informou: ele '+rp.my_score+' x '+rp.opp_score+' adversário ');
-   if(rp.proof_path){
-    var lk=mk('button','btn ghost sm','ver print');
-    lk.onclick=async function(){
-     var w=window.open('','_blank');
-     var u=await sb.storage.from('provas').createSignedUrl(rp.proof_path,300);
-     if(u.error||!u.data){if(w)w.close();return toast('Não foi possível abrir o print',true)}
-     if(w)w.location=u.data.signedUrl;
-    };
-    line.appendChild(lk);
-   }
-   a.appendChild(line);
-  });
-  row.appendChild(a);
-  var f=mk('div','ar');
-  var i1=mk('input','sc');i1.type='number';i1.min=0;i1.max=99;i1.placeholder='0';i1.setAttribute('aria-label','Gols de '+nm(c.creator_id));
-  var i2=mk('input','sc');i2.type='number';i2.min=0;i2.max=99;i2.placeholder='0';i2.setAttribute('aria-label','Gols de '+nm(c.opponent_id));
-  var b=mk('button','btn sm','Publicar');
-  b.onclick=function(){
-   if(i1.value===''||i2.value==='')return toast('Informe os dois placares ('+nm(c.creator_id)+' x '+nm(c.opponent_id)+')',true);
-   b.disabled=true;
-   act('x1_publish_result',{p_id:c.id,p_creator:parseInt(i1.value,10),p_opponent:parseInt(i2.value,10)},'Resultado publicado').then(function(x){if(!x)b.disabled=false});
-  };
-  f.appendChild(i1);f.appendChild(mk('span','meta','x'));f.appendChild(i2);f.appendChild(b);
-  row.appendChild(f);pr.appendChild(row);
- });
-
- var mq=await sb.from('x1_tournament_matches').select('*').is('winner_id',null).not('player1','is',null).not('player2','is',null);
- var runIds=tours.filter(function(t){return t.status==='running'}).map(function(t){return t.id});
- var ml=(mq.data||[]).filter(function(m){return runIds.indexOf(m.tournament_id)>=0});
- var mids=[];ml.forEach(function(m){mids.push(m.player1,m.player2)});await fetchNames(mids);
- var pm=$('#pm');pm.textContent='';
- if(!ml.length)pm.appendChild(mk('p','meta','Nenhuma partida de campeonato pronta.'));
- ml.forEach(function(m){
-  var t=tours.filter(function(x){return x.id===m.tournament_id})[0];
-  var row=mk('div','row'),a=mk('div');
-  a.appendChild(mk('div','who',nm(m.player1)+' x '+nm(m.player2)));
-  a.appendChild(mk('div','meta',t.name+' · '+rname(m.round,t.rounds)+' · sem empate'));
-  row.appendChild(a);
-  var f=mk('div','ar');
-  var i1=mk('input','sc');i1.type='number';i1.min=0;i1.max=99;i1.placeholder='0';
-  var i2=mk('input','sc');i2.type='number';i2.min=0;i2.max=99;i2.placeholder='0';
-  var b=mk('button','btn sm','Publicar');
-  b.onclick=function(){
-   if(i1.value===''||i2.value==='')return toast('Informe os dois placares',true);
-   b.disabled=true;
-   act('x1_publish_match',{p_match:m.id,p_s1:parseInt(i1.value,10),p_s2:parseInt(i2.value,10)},'Resultado publicado').then(function(x){if(!x)b.disabled=false});
-  };
-  f.appendChild(i1);f.appendChild(mk('span','meta','x'));f.appendChild(i2);f.appendChild(b);
-  row.appendChild(f);pm.appendChild(row);
- });
-
- var pt=$('#ptor');pt.textContent='';
- var openT=tours.filter(function(t){return t.status==='open'});
- if(!openT.length)pt.appendChild(mk('p','meta','Nenhum campeonato aguardando chaveamento.'));
- openT.forEach(function(t){
-  var paid=entries.filter(function(x){return x.tournament_id===t.id&&x.paid}).length;
-  var row=mk('div','row'),a=mk('div');
-  a.appendChild(mk('div','who',t.name));
-  a.appendChild(mk('div','meta',paid+' de '+t.max_players+' inscrições confirmadas'));
-  row.appendChild(a);
-  var b=mk('button','btn sm','Fechar inscrições e gerar chaveamento');
-  b.onclick=function(){
-   if(!confirm('Fechar as inscrições de "'+t.name+'" e gerar o chaveamento? Não dá para desfazer.'))return;
-   b.disabled=true;act('x1_generate_bracket',{p_id:t.id},'Chaveamento gerado').then(function(x){if(!x)b.disabled=false});
-  };
-  row.appendChild(b);pt.appendChild(row);
- });
-
- $('#ownerbox').hidden=!owner;
- if(owner)loadAdmins();
-}
-async function loadAdmins(){
- var r=await sb.rpc('x1_list_admins');var l=$('#padm');l.textContent='';
- if(r.error)return l.appendChild(mk('p','meta',r.error.message));
- (r.data||[]).forEach(function(a){
-  var row=mk('div','row'+(a.role==='owner'?' me':'')),d=mk('div');
-  d.appendChild(mk('div','who',a.gamertag));
-  d.appendChild(mk('div','meta',a.role==='owner'?'Admin principal':'Admin'));
-  row.appendChild(d);
-  if(a.role==='admin'){
-   var b=mk('button','btn ghost sm','Remover');
-   b.onclick=async function(){var x=await sb.rpc('x1_remove_admin',{p_user:a.user_id});if(x.error)return toast(x.error.message,true);toast('Admin removido');loadAdmins()};
-   row.appendChild(b);
-  }
-  l.appendChild(row);
- });
-}
-$('#ftor').addEventListener('submit',async function(e){
- e.preventDefault();
- var x=await sb.rpc('x1_create_tournament',{p_name:$('#tn').value,p_format:'knockout',p_max:parseInt($('#tm').value,10),p_entry:200,p_starts:new Date($('#ts').value).toISOString()});
- if(x.error)return toast(x.error.message,true);
- toast('Campeonato criado');$('#ftor').reset();load();
-});
-$('#fadm').addEventListener('submit',async function(e){
- e.preventDefault();
- var x=await sb.rpc('x1_add_admin_by_tag',{p_tag:$('#admtag').value});
- if(x.error)return toast(x.error.message,true);
- toast('Admin adicionado');$('#fadm').reset();loadAdmins();
-});
-$('#fban').addEventListener('submit',async function(e){
- e.preventDefault();
- var ban=e.submitter&&e.submitter.value==='1';
- var x=await sb.rpc('x1_set_banned_by_tag',{p_tag:$('#bantag').value,p_banned:ban});
- if(x.error)return toast(x.error.message,true);
- toast(ban?'Jogador banido':'Jogador reativado');$('#fban').reset();
-});
-
-/* destaque do menu conforme a rolagem */
-(function(){
- var links=document.querySelectorAll('nav a,.tabbar a');
- var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'});
- ['desafios','campeonatos','sorteio','ranking','como','painel'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
-})();
-</script>
-</body>
-</html>
+$('#bimp').onclick=function(){var a=TIMES.length,v=$('#imp').value;lerImport(v);try{localStorage.setItem('pa_times',(localStorage.getItem('pa_times')||'')+'\n'+v)}catch(e){}listar();msg((TIMES.length-a)+' clubes importados')};
+$('#sgo').onclick=function(){var j=$('#sj').value.split('\n').map(function(n){return n.trim()}).filter(Boolean),f=filtrados();$('#sres').textContent='';
+ if(!j.length||j.length>f.length)return msg('Confira os nomes: há '+f.length+' times nesse filtro');
+ j.forEach(function(n){var x=f.splice(Math.floor(Math.random()*f.length),1)[0];mk('div',n+': '+x.n+' ('+est(x)+')',$('#sres'),'j')})};
+sb.auth.onAuthStateChange(function(e,s){setTimeout(function(){sessao(s)},0)});
+</script></body></html>
