@@ -1,19 +1,26 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>P.A CAMPI – Campeonatos EA FC 27</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 2 44 9v15c0 11-8 18-20 22C12 42 4 35 4 24V9z' fill='%23d4a637'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;600&display=swap">
 <style>
-body{margin:0;background:#06101a;color:#e7f0f8;font:16px/1.5 system-ui,sans-serif}
-header,main{max-width:900px;margin:auto;padding:16px}header,.l{display:flex;gap:8px;flex-wrap:wrap;align-items:center}h1{margin:0 auto 0 0;color:#3dffa0}
-button,input,select,textarea{font:inherit;padding:9px 12px;border-radius:8px;border:1px solid #27455f;background:#0c1b2a;color:inherit}
-button{cursor:pointer}button.on,.go{background:#22d3ee;color:#02131b;font-weight:700}
-.card{background:#0b1826;border:1px solid #1d3448;border-radius:12px;padding:16px;margin:12px 0}
-textarea{width:100%;box-sizing:border-box}.sc{width:64px}.j{padding:6px 0;border-bottom:1px solid #1d3448}
-.x{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:5px 8px;text-align:left}[hidden]{display:none!important}
+body{margin:0;background:#080d18 radial-gradient(800px 400px at 50% -100px,#1b2f57,transparent) no-repeat;color:#eef2f8;font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh}
+header,main,footer{max-width:960px;margin:auto;padding:16px}header,.l{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+header{border-bottom:1px solid #22304d}.logo{display:flex;gap:10px;align-items:center;margin-right:auto}
+h1,h3,h4{font-family:'Barlow Condensed',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}h1{font-size:34px;line-height:1}h1 b{color:#d4a637}h3{font-size:26px}
+nav{margin:8px 0 20px}footer{color:#7f8ca5;font-size:13px;text-align:center}
+button,input,select,textarea{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid #2b3b5e;background:#0e1628;color:inherit}
+button{cursor:pointer;font-weight:600}button:hover{border-color:#d4a637}:focus-visible{outline:2px solid #d4a637}
+button.on,.go{background:#d4a637;border-color:#d4a637;color:#141005}
+.card{background:#111a2e;border:1px solid #22304d;border-top:3px solid #d4a637;border-radius:12px;padding:20px;margin:14px 0;box-shadow:0 10px 30px #0006}
+textarea{width:100%;box-sizing:border-box}.sc{width:64px}.j{padding:8px 0;border-bottom:1px solid #22304d}
+.x{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:7px 10px;text-align:left;border-bottom:1px solid #22304d}tr:first-child{color:#d4a637;font-weight:600}
+[hidden]{display:none!important}
 </style></head><body>
-<header><h1>P.A CAMPI</h1><span id="eu"></span><button id="auth">Entrar com Discord</button></header>
+<header><div class="logo"><svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 44 9v15c0 11-8 18-20 22C12 42 4 35 4 24V9z" fill="#d4a637"/><path d="M15 13h18v6c0 6-4 10-9 10s-9-4-9-10zm7 15h4v6h5v4H17v-4h5z" fill="#111a2e"/></svg><h1>P.A <b>CAMPI</b></h1></div><span id="eu"></span><button id="auth">Entrar com Discord</button></header>
 <main>
 <nav class="l"><button data-t="camp" class="on">Campeonatos</button><button data-t="sorteio">Sorteio de times</button><button data-t="adm" id="badm" hidden>Admin</button></nav>
 <p id="msg"></p>
-<section id="perfil" class="card l" hidden><input id="gt" placeholder="Seu ID no EA FC" maxlength="24"><select id="pl"><option>PS5</option><option>Xbox</option><option>PC</option></select><label><input type="checkbox" id="ad"> Tenho 18 anos ou mais</label><button class="go" id="salvar">Salvar perfil</button></section>
+<section id="perfil" class="card l" hidden><input id="gt" placeholder="Sua tag no EA FC" maxlength="24"><select id="pl"><option>PS5</option><option>Xbox</option><option>PC</option></select><label><input type="checkbox" id="ad"> Tenho 18 anos ou mais</label><button class="go" id="salvar">Salvar minha tag</button></section>
 <section id="camp"></section>
 <section id="sorteio" hidden><div class="card"><div class="l">
 <select id="st"><option value="c">Clubes</option><option value="n">Seleções</option></select>
@@ -27,10 +34,11 @@ textarea{width:100%;box-sizing:border-box}.sc{width:64px}.j{padding:6px 0;border
 <select id="tf"><option value="mata">Mata-mata</option><option value="liga">Pontos corridos (turno)</option><option value="liga2">Pontos corridos (ida e volta)</option><option value="grupos">Grupos + mata-mata</option></select>
 <button class="go" id="criar">Criar campeonato</button></div></section>
 </main>
+<footer>P.A CAMPI · Campeonatos de EA FC 27 · Sem vínculo com a EA Sports</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 var sb=supabase.createClient('https://fmfvauthwmeaxecrxngy.supabase.co','sb_publishable_eZfrl5GYhC54DWSksLNdRQ_Y4DtEIFQ');
-var $=function(s){return document.querySelector(s)},me=null,perfil=null,dono=false,nomes={};
+var $=function(s){return document.querySelector(s)},me=null,perfil=null,dono=false,nomes={},discs={};
 var FMT={mata:'Mata-mata',liga:'Pontos corridos',liga2:'Ida e volta',grupos:'Grupos + mata-mata'};
 function mk(t,x,p,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;if(p)p.appendChild(e);return e}
 function msg(t){$('#msg').textContent=t||''}
@@ -63,9 +71,11 @@ function avancar(c){var js=c.jogos;if(js.some(function(j){return j.b&&j.x==null}
 async function gravar(c){var r=await sb.from('pa_camp').update({status:c.status,jogos:c.jogos}).eq('id',c.id);msg(r.error&&r.error.message);load()}
 
 function desenhar(c){var d=mk('div',null,$('#camp'),'card');mk('h3',c.nome,d);
- mk('div',FMT[c.formato]+' · '+c.jogadores.length+'/'+c.vagas+' jogadores · '+{aberto:'inscrições abertas',andamento:'em andamento',fim:'encerrado'}[c.status],d);
- if(c.status==='aberto'){mk('div',c.jogadores.map(nm).join(', '),d);
-  if(me&&c.jogadores.indexOf(me.id)<0&&c.jogadores.length<c.vagas)mk('button','Inscrever-se',d,'go').onclick=async function(){var r=await sb.rpc('pa_entrar',{p_id:c.id});msg(r.error&&r.error.message);load()};
+ mk('div',FMT[c.formato]+' · '+c.jogadores.length+'/'+c.vagas+' jogadores · '+{fechado:'inscrições fechadas',aberto:'inscrições abertas',andamento:'em andamento',fim:'encerrado'}[c.status],d);
+ if(c.status==='aberto'||c.status==='fechado'){c.jogadores.forEach(function(i,k){mk('div',(k+1)+'. '+nm(i)+(discs[i]?' · Discord: '+discs[i]:''),d,'j')});
+  if(dono&&c.jogadores.length<c.vagas)mk('button',c.status==='aberto'?'Fechar inscrições':'Abrir inscrições',d).onclick=async function(){var r=await sb.from('pa_camp').update({status:c.status==='aberto'?'fechado':'aberto'}).eq('id',c.id);msg(r.error&&r.error.message);load()};
+  if(!me&&c.status==='aberto')mk('p','Entre com o Discord para se inscrever.',d);
+  if(c.status==='aberto'&&perfil&&c.jogadores.indexOf(me.id)<0&&c.jogadores.length<c.vagas)mk('button','Inscrever-se',d,'go').onclick=async function(){var r=await sb.rpc('pa_entrar',{p_id:c.id});msg(r.error&&r.error.message);load()};
   if(dono&&c.jogadores.length===c.vagas)mk('button','Sortear confrontos',d,'go').onclick=function(){c.jogos=gerar(c);c.status='andamento';gravar(c)};
   return}
  var det=mk('details',null,d);mk('summary','Jogos e classificação',det);
@@ -82,14 +92,14 @@ function desenhar(c){var d=mk('div',null,$('#camp'),'card');mk('h3',c.nome,d);
  if(c.status==='fim'){var m=c.jogos.filter(function(j){return j.g==='M'}),w=m.length?venc(m[m.length-1]):tabela(c.jogos)[0].id;mk('b','Campeão: '+nm(w),d)}}
 async function load(){var r=await sb.from('pa_camp').select('*').order('criado',{ascending:false});if(r.error)return msg(r.error.message);
  var ids=r.data.flatMap(function(c){return c.jogadores});
- if(ids.length){var p=await sb.from('x1_profiles').select('id,gamertag').in('id',ids);(p.data||[]).forEach(function(x){nomes[x.id]=x.gamertag})}
+ if(ids.length){var p=await sb.from('x1_profiles').select('id,gamertag,discord').in('id',ids);if(p.error)p=await sb.from('x1_profiles').select('id,gamertag').in('id',ids);(p.data||[]).forEach(function(x){nomes[x.id]=x.gamertag;discs[x.id]=x.discord})}
  $('#camp').textContent='';if(!r.data.length)mk('p','Nenhum campeonato ainda.',$('#camp'));r.data.forEach(desenhar)}
 async function sessao(s){me=s?s.user:null;perfil=null;dono=false;
  if(me){perfil=(await sb.from('x1_profiles').select('*').eq('id',me.id).maybeSingle()).data;dono=(await sb.rpc('x1_my_role')).data==='owner'}
  $('#auth').textContent=me?'Sair':'Entrar com Discord';$('#eu').textContent=perfil?perfil.gamertag:'';$('#perfil').hidden=!me||!!perfil;$('#badm').hidden=!dono;load()}
 $('#auth').onclick=async function(){if(me)return sb.auth.signOut();var r=await sb.auth.signInWithOAuth({provider:'discord',options:{redirectTo:location.origin+location.pathname}});if(r.error)msg(r.error.message)};
 $('#salvar').onclick=async function(){if(!$('#ad').checked||$('#gt').value.trim().length<3)return msg('Preencha o ID e confirme a idade');
- var r=await sb.from('x1_profiles').insert({id:me.id,gamertag:$('#gt').value.trim(),platform:$('#pl').value,adult_confirmed:true});if(r.error)return msg(r.error.message);sessao({user:me})};
+ var r=await sb.from('x1_profiles').insert({id:me.id,gamertag:$('#gt').value.trim(),platform:$('#pl').value,discord:(me.user_metadata||{}).full_name||(me.user_metadata||{}).name||null,adult_confirmed:true});if(r.error)return msg(r.error.message);sessao({user:me})};
 $('#criar').onclick=async function(){var r=await sb.from('pa_camp').insert({nome:$('#tn').value.trim(),vagas:+$('#tv').value,formato:$('#tf').value});msg(r.error?r.error.message:'Campeonato criado');load()};
 
 var TIMES=[];
