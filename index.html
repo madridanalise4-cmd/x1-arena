@@ -147,7 +147,7 @@ input[type=checkbox]{width:auto;margin-right:8px}
 <body>
 <header><div class="wrap">
 <a class="logo" href="#topo"><i></i><span>X1<b>ARENA</b></span></a>
-<nav><a href="#desafios">Desafios</a><a href="#campeonatos">Campeonatos</a><a href="#ranking">Ranking</a><a href="#como">Como funciona</a><a href="#painel" id="navpainel" hidden>Painel</a></nav>
+<nav><a href="#desafios">Desafios</a><a href="#campeonatos">Campeonatos</a><a href="#sorteio">Sorteio</a><a href="#ranking">Ranking</a><a href="#como">Como funciona</a><a href="#painel" id="navpainel" hidden>Painel</a></nav>
 <button id="user" hidden></button>
 <button class="btn sm" id="auth">Entrar com Discord</button>
 </div></header>
@@ -157,7 +157,7 @@ input[type=checkbox]{width:auto;margin-right:8px}
 <div>
 <span class="eyebrow mono">EA FC 27 · Amistosos e campeonatos</span>
 <h1>Chama pro x1.<span>Prove no campo.</span></h1>
-<p>Marque amistosos, entre em campeonatos e suba no ranking. Pagamento por Pix, resultado confirmado pelos dois jogadores.</p>
+<p>Marque amistosos, entre em campeonatos e suba no ranking. Tudo de graça, resultado confirmado pelos dois jogadores.</p>
 <div class="cta"><button class="btn" data-new>Criar desafio</button><a class="btn ghost" href="#campeonatos">Ver campeonatos</a></div>
 <div id="cfgwarn" class="warn" hidden>Falta configurar o Supabase: edite SUPABASE_URL e SUPABASE_KEY no script do index.html.</div>
 </div>
@@ -165,18 +165,17 @@ input[type=checkbox]{width:auto;margin-right:8px}
 <div class="stats">
 <div class="stat"><b id="stOpen">0</b><span>Desafios abertos</span></div>
 <div class="stat"><b id="stTour">0</b><span>Campeonatos ativos</span></div>
-<div class="stat"><b>R$ 2</b><span>Inscrição a partir de</span></div>
+<div class="stat"><b>Grátis</b><span>X1 e campeonatos</span></div>
 </div>
 </div></div>
 
 <section id="mine" hidden><div class="wrap">
-<div class="head"><div><span class="eyebrow mono">Sua área</span><h2>Meus jogos</h2><p class="sub">Pague a inscrição, jogue e informe o placar com o print.</p></div></div>
+<div class="head"><div><span class="eyebrow mono">Sua área</span><h2>Meus jogos</h2><p class="sub">Jogue e informe o placar com o print.</p></div></div>
 <div class="list" id="minelist"></div>
 </div></section>
 
 <section id="painel" hidden><div class="wrap">
 <div class="head"><div><span class="eyebrow mono">Administração</span><h2>Painel <span class="badge" id="rolebadge"></span></h2><p class="sub" id="rolesub"></p></div></div>
-<details class="acc" open><summary>Pagamentos a confirmar</summary><div class="body"><div class="list" id="pa"></div></div></details>
 <details class="acc"><summary>Resultados dos amistosos</summary><div class="body"><div class="list" id="pr"></div></div></details>
 <details class="acc"><summary>Partidas de campeonato</summary><div class="body"><div class="list" id="pm"></div></div></details>
 <details class="acc"><summary>Campeonatos</summary><div class="body">
@@ -184,20 +183,10 @@ input[type=checkbox]{width:auto;margin-right:8px}
 <form id="ftor" class="card" style="margin-top:14px"><div class="pf">
 <div><label for="tn">Nome</label><input id="tn" required minlength="3" maxlength="40"></div>
 <div><label for="tm">Vagas</label><select id="tm"><option>8</option><option selected>16</option><option>32</option></select></div>
-<div><label for="te">Inscrição</label><select id="te"><option value="200">R$ 2,00</option><option value="500">R$ 5,00</option><option value="1000">R$ 10,00</option></select></div>
 <div><label for="ts">Início</label><input id="ts" type="datetime-local" required></div>
 </div><div><button class="btn gold">Criar campeonato (mata-mata)</button></div></form>
 </div></details>
 <div id="ownerbox" hidden>
-<details class="acc"><summary>Pix e taxa</summary><div class="body">
-<form id="fcfg"><div class="pf">
-<div><label for="cpk">Chave Pix que recebe</label><input id="cpk" required maxlength="77"></div>
-<div><label for="cpn">Nome do recebedor</label><input id="cpn" required maxlength="25"></div>
-<div><label for="cpc">Cidade</label><input id="cpc" required maxlength="15"></div>
-<div><label for="cfe">Taxa da plataforma (%)</label><input id="cfe" type="number" min="0" max="50" required></div>
-</div><div style="margin-top:14px"><button class="btn">Salvar configurações</button></div></form>
-</div></details>
-<details class="acc"><summary>Prêmios a pagar</summary><div class="body"><div class="list" id="powed"></div></div></details>
 <details class="acc"><summary>Equipe e jogadores</summary><div class="body">
 <div class="list" id="padm"></div>
 <form id="fadm" class="ar" style="margin-top:12px"><input id="admtag" placeholder="ID do jogador" required maxlength="24"><button class="btn sm">Adicionar admin</button></form>
@@ -219,8 +208,19 @@ input[type=checkbox]{width:auto;margin-right:8px}
 </div></div></section>
 
 <section id="campeonatos"><div class="wrap">
-<div class="head"><div><span class="eyebrow mono">03 · Torneios</span><h2>Campeonatos</h2><p class="sub">Mata-mata. Inscrição paga por Pix e confirmada por um admin.</p></div></div>
+<div class="head"><div><span class="eyebrow mono">03 · Torneios</span><h2>Campeonatos</h2><p class="sub">Mata-mata. Inscrição gratuita.</p></div></div>
 <div class="grid" id="torneios"></div>
+</div></section>
+
+<section id="sorteio"><div class="wrap">
+<div class="head"><div><span class="eyebrow mono">EA FC 27</span><h2>Sorteio de times</h2><p class="sub">Um nome por linha. Ninguém recebe time repetido.</p></div></div>
+<div class="card"><div class="pf">
+<div><label for="st">Tipo</label><select id="st"><option value="c">Clubes</option><option value="n">Seleções</option></select></div>
+<div><label for="sg">Categoria</label><select id="sg"><option value="m">Masculino</option><option value="f">Feminino</option></select></div>
+<div><label for="se">Estrelas</label><select id="se"><option value="">Todas</option><option>5</option><option>4.5</option><option>4</option></select></div>
+</div><label for="sj">Jogadores</label><textarea id="sj" rows="4" style="width:100%;font:16px Inter;padding:10px"></textarea>
+<div class="acts"><button class="btn" id="sgo">Sortear</button></div><div id="sres"></div></div>
+<details class="acc"><summary>Ver times por estrelas</summary><div class="body" id="slist"></div></details>
 </div></section>
 
 <section id="ranking"><div class="wrap">
@@ -232,27 +232,25 @@ input[type=checkbox]{width:auto;margin-right:8px}
 <div class="head"><div><span class="eyebrow mono">05 · Passo a passo</span><h2>Como funciona</h2></div></div>
 <div class="steps">
 <div><b>Entre com Discord</b><span>Informe seu ID da EA e a plataforma no perfil.</span></div>
-<div><b>Crie ou aceite</b><span>Escolha horário e valor da inscrição.</span></div>
-<div><b>Pague por Pix</b><span>Copie o Pix, pague e clique em Já paguei. Um admin confirma.</span></div>
+<div><b>Crie ou aceite</b><span>Escolha o horário.</span></div>
 <div><b>Jogue e informe</b><span>Os dois enviam placar e print. Se baterem, o resultado sai na hora.</span></div>
-<div><b>Receba o prêmio</b><span>Cadastre sua chave Pix em seu nome. Divergências são decididas pela moderação.</span></div>
+<div><b>Sorteie os times</b><span>Divergências de placar são decididas pela moderação.</span></div>
 </div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
 <a class="logo" href="#topo"><i></i><span>X1<b>ARENA</b></span></a>
-<p>Plataforma independente, sem vínculo com a EA Sports. Somente maiores de 18 anos. Participe com responsabilidade.</p>
+<p>Plataforma independente, sem vínculo com a EA Sports. Somente maiores de 18 anos.</p>
 </div></footer>
 
 <nav class="tabbar" aria-label="Navegação">
-<a href="#desafios">Desafios</a><a href="#campeonatos">Torneios</a><a href="#ranking">Ranking</a><a href="#painel" id="tabpainel" hidden>Painel</a>
+<a href="#desafios">Desafios</a><a href="#campeonatos">Torneios</a><a href="#sorteio">Sorteio</a><a href="#ranking">Ranking</a><a href="#painel" id="tabpainel" hidden>Painel</a>
 </nav>
 
 <dialog id="dnew"><form method="dialog" id="fnew">
 <h3>Novo desafio</h3>
 <label for="hr">Data e horário</label><input id="hr" type="datetime-local" required>
-<label for="vl">Inscrição</label><select id="vl"><option value="200">R$ 2,00</option><option value="500">R$ 5,00</option><option value="1000">R$ 10,00</option></select>
 <div class="acts"><button class="btn ghost" value="x" formnovalidate>Cancelar</button><button class="btn" value="ok">Publicar desafio</button></div>
 </form></dialog>
 
@@ -263,15 +261,6 @@ input[type=checkbox]{width:auto;margin-right:8px}
 <label class="chk"><span><input type="checkbox" id="adult" required></span><span>Tenho 18 anos ou mais e aceito as regras da plataforma.</span></label>
 <div class="acts"><button class="btn" value="ok">Salvar perfil</button></div>
 </form></dialog>
-
-<dialog id="dpay"><h3>Pagar inscrição</h3>
-<div class="big" id="pamt"></div>
-<label>Chave Pix</label><div class="copy" id="pkey"></div>
-<label>Recebedor</label><div id="pnm"></div>
-<label>Pix copia e cola (já com o valor)</label><div class="copy" id="pcode"></div>
-<p class="meta">Pague no app do seu banco e depois clique em Já paguei. Um admin confere e libera. Use uma conta em seu nome.</p>
-<div class="acts"><button class="btn ghost" id="pcopy">Copiar copia e cola</button><button class="btn ghost" id="pclose">Fechar</button><button class="btn" id="pdone">Já paguei</button></div>
-</dialog>
 
 <dialog id="dres"><form id="fres">
 <h3>Informar resultado</h3><p class="meta" id="resinfo"></p>
@@ -284,9 +273,8 @@ input[type=checkbox]{width:auto;margin-right:8px}
 <dialog id="dbr"><h3 id="brt"></h3><div id="brb"></div><div class="acts"><button class="btn ghost" id="brx">Fechar</button></div></dialog>
 
 <dialog id="dme"><h3>Minha conta</h3>
-<label>Saldo de prêmios a receber</label><div class="big" id="mebal">R$ 0,00</div>
-<label for="mepix">Minha chave Pix (para receber prêmios, em seu nome)</label><input id="mepix" maxlength="77">
-<div class="acts"><button class="btn ghost" id="mex">Fechar</button><button class="btn" id="mesave">Salvar chave</button></div>
+<p class="meta">Conta conectada pelo Discord.</p>
+<div class="acts"><button class="btn ghost" id="mex">Fechar</button></div>
 </dialog>
 <div id="toast" role="status"></div>
 
@@ -296,14 +284,14 @@ var SUPABASE_URL = 'https://fmfvauthwmeaxecrxngy.supabase.co';
 var SUPABASE_KEY = 'sb_publishable_eZfrl5GYhC54DWSksLNdRQ_Y4DtEIFQ';
 
 var $=function(s){return document.querySelector(s)};
-var sb=null,me=null,profile=null,role=null,names={},cfg={},pays={},myrep={},tours=[],entries=[],balance=0;
+var sb=null,me=null,profile=null,role=null,names={},cfg={},myrep={},tours=[],entries=[];
 function toast(t,err){var e=$('#toast');e.textContent=t;e.className='on'+(err?' err':'');setTimeout(function(){e.className=''},3600)}
 function money(c){return 'R$ '+(c/100).toFixed(2).replace('.',',')}
 function when(d){return new Date(d).toLocaleString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
 function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function nm(id){return names[id]||'Jogador'}
 function rname(r,t){return r===t?'Final':r===t-1?'Semifinal':r===t-2?'Quartas de final':'Rodada '+r}
-var STATUS={accepted:'Aguardando pagamentos',paid:'Pago, pronto para jogar',played:'Aguardando o placar do adversário',disputed:'Placares diferentes: um admin vai decidir'};
+var STATUS={accepted:'Aceito',paid:'Pronto para jogar',played:'Aguardando o placar do adversário',disputed:'Placares diferentes: um admin vai decidir'};
 async function fetchNames(ids){
  var need=ids.filter(function(i,k){return i&&!names[i]&&ids.indexOf(i)===k});
  if(!need.length)return;
@@ -316,32 +304,24 @@ async function act(fn,args,ok){
  toast(ok);load();return x;
 }
 
-/* ===== Pix copia e cola ===== */
-function tlv(i,v){return i+('0'+v.length).slice(-2)+v}
-function clean(s,n){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase().slice(0,n)}
-function crc16(s){var c=0xFFFF;for(var i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(var j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xFFFF}return ('000'+c.toString(16).toUpperCase()).slice(-4)}
-function brcode(key,name,city,cents,txid){
- var mai=tlv('00','br.gov.bcb.pix')+tlv('01',key);
- var p=tlv('00','01')+tlv('26',mai)+tlv('52','0000')+tlv('53','986')+tlv('54',(cents/100).toFixed(2))+tlv('58','BR')+tlv('59',clean(name,25)||'X1 ARENA')+tlv('60',clean(city,15)||'SAO LUIS')+tlv('62',tlv('05',txid))+'6304';
- return p+crc16(p);
-}
-var payCtx=null;
-function openPay(kind,ref,cents){
- if(!cfg.pix_key)return toast('O admin ainda não configurou a chave Pix',true);
- var txid='X1'+ref.replace(/-/g,'').slice(0,12)+me.id.replace(/-/g,'').slice(0,6);
- payCtx={kind:kind,ref:ref};
- $('#pamt').textContent=money(cents);$('#pkey').textContent=cfg.pix_key;$('#pnm').textContent=cfg.pix_name||'';
- $('#pcode').textContent=brcode(cfg.pix_key,cfg.pix_name,cfg.pix_city,cents,txid);
- $('#dpay').showModal();
-}
-$('#pcopy').onclick=function(){navigator.clipboard.writeText($('#pcode').textContent).then(function(){toast('Copiado')},function(){toast('Selecione e copie manualmente',true)})};
-$('#pclose').onclick=function(){$('#dpay').close()};
-$('#pdone').onclick=async function(){
- var b=$('#pdone');b.disabled=true;
- var x=await sb.rpc('x1_report_payment',{p_kind:payCtx.kind,p_ref:payCtx.ref});
- b.disabled=false;
- if(x.error)return toast(x.error.message,true);
- $('#dpay').close();toast('Pagamento informado. Aguarde a confirmação de um admin.');load();
+/* ===== Sorteio ===== */
+var TIMES=[];
+function add(tipo,est,txt,g){txt.split('|').forEach(function(n){var f=n[0]==='*';TIMES.push({t:tipo,g:g||(f?'f':'m'),e:est,n:f?n.slice(1):n})})}
+add('c','5',"*Manchester City|Bayern Munich|FC Barcelona|Paris Saint-Germain|Real Madrid|*Arsenal|*FC Barcelona|Liverpool|Manchester City|Arsenal|*OL Lyonnes|*Chelsea|Lombardia FC|Borussia Dortmund|Manchester United|*Real Madrid|AS Roma|Atlético de Madrid|Bayer Leverkusen|Chelsea|Galatasaray|*Kansas City Current|*London City|*Manchester United|Newcastle United|*PSG|SSC Napoli|Tottenham");
+add('c','4.5',"*Atlético de Madrid|*Gotham FC|SL Benfica|Athletic Club|Brentford|Como 1907|Fenerbahçe|Milano FC|Nottingham Forest|*Orlando Pride|RC Deportivo|Real Betis|Villarreal|*Washington Spirit|Al Nassr|Aston Villa|Bergamo Calcio|Bournemouth|Celta|Crystal Palace|FC Porto|Juventus|Mainz 05|PSV|Real Sociedad|Sporting CP|Rennes|VfB Stuttgart|Al Hilal|Brighton|Everton|LOSC Lille|Leeds United|*Paris FC|RB Leipzig|Espanyol|Rayo Vallecano|SC Freiburg|Lazio|Sunderland|Hoffenheim|Trabzonspor|West Ham");
+add('c','4',"AS Monaco|Ajax|Al Ahli|Beşiktaş|Bologna|*Brighton|Osasuna|Alavés|Eintracht Frankfurt|Augsburg|Feyenoord|Fulham|Lyon|Paris FC|*Portland Thorns|Lens|River Plate|*San Diego Wave|Torino|*Tottenham|*Utah Royals|*Angel City|*Aston Villa|*Boston Legacy|Burnley|Chicago Fire|Getafe|*Liverpool|Marseille|*Real Sociedad|Braga|*Seattle Reign|Sevilla|Valencia|Werder Bremen|Al Qadsiah|Mönchengladbach|Celtic|*Houston Dash|Inter Miami|Lech Poznań|*Marseille|Palermo|Sassuolo|Schalke 04|Southampton|Brest|*Strasbourg|Wolverhampton|Fiorentina|AZ|*Athletic Club|*Bay FC|Belgrano|Boca Juniors|Cagliari|Coventry City|*Denver Summit|Estudiantes|*Fleury|Girona|Genk|LAFC|*North Carolina Courage|Nice|*Deportivo|Mallorca|*Racing Louisville|Strasbourg|Almería|Vélez Sarsfield|Vancouver Whitecaps");
+add('n','5',"França|Espanha|Inglaterra|Portugal|Alemanha|Brasil|Argentina|Holanda|Itália|Bélgica",'m');
+add('n','',"Alemanha|Argentina|Brasil|Canadá|Dinamarca|Escócia|Espanha|Estados Unidos|Finlândia|França|Holanda|Inglaterra|Islândia|México|Noruega|Polônia|Portugal|Suécia",'f');
+function filtrados(){var t=$('#st').value,g=$('#sg').value,e=$('#se').value;return TIMES.filter(function(x){return x.t===t&&x.g===g&&(!e||x.e===e)})}
+function stars(x){return x.e?x.e.replace('.',',')+' ★':'sem nota'}
+function listar(){var l=$('#slist');l.textContent='';var f=filtrados();if(!f.length)l.appendChild(mk('p','meta','Nenhum time nesse filtro.'));f.forEach(function(x){l.appendChild(mk('div','mt',stars(x)+' · '+x.n))})}
+['#st','#sg','#se'].forEach(function(i){$(i).onchange=listar});listar();
+$('#sgo').onclick=function(){
+ var j=$('#sj').value.split('\n').map(function(n){return n.trim()}).filter(Boolean),f=filtrados(),r=$('#sres');
+ if(!j.length)return toast('Digite os nomes dos jogadores',true);
+ if(j.length>f.length)return toast('Só há '+f.length+' times nesse filtro',true);
+ r.textContent='';
+ j.forEach(function(n){var x=f.splice(Math.floor(Math.random()*f.length),1)[0];r.appendChild(mk('div','mt',n+': '+x.n+' ('+stars(x)+')'))});
 };
 
 /* ===== Início ===== */
@@ -365,7 +345,7 @@ async function setSession(s){
   if(!profile)$('#dprof').showModal();
  }
  $('#auth').textContent=me?'Sair':'Entrar com Discord';
- $('#user').hidden=!profile;
+ $('#user').hidden=!profile;$('#user').textContent=profile?profile.gamertag:'';
  load();
 }
 $('#auth').onclick=async function(){
@@ -388,24 +368,14 @@ $('#fprof').addEventListener('submit',async function(e){
 });
 $('#fnew').addEventListener('submit',async function(e){
  if(!e.submitter||e.submitter.value!=='ok')return;
- var r=await sb.from('x1_challenges').insert({creator_id:me.id,platform:profile.platform,scheduled_at:new Date($('#hr').value).toISOString(),entry_cents:parseInt($('#vl').value,10)});
+ var r=await sb.from('x1_challenges').insert({creator_id:me.id,platform:profile.platform,scheduled_at:new Date($('#hr').value).toISOString(),entry_cents:200});
  if(r.error)return toast('Erro ao criar: '+r.error.message,true);
  toast('Desafio publicado');load();
 });
 
-/* ===== Conta e saldo ===== */
-async function loadBalance(){
- balance=0;
- if(me){var b=await sb.from('x1_balances').select('balance_cents').eq('user_id',me.id).maybeSingle();balance=b.data?b.data.balance_cents:0}
- $('#user').textContent=profile?profile.gamertag+(balance>0?' · '+money(balance):''):'';
-}
-$('#user').onclick=function(){$('#mebal').textContent=money(balance);$('#mepix').value=profile.pix_key||'';$('#dme').showModal()};
+/* ===== Conta ===== */
+$('#user').onclick=function(){$('#dme').showModal()};
 $('#mex').onclick=function(){$('#dme').close()};
-$('#mesave').onclick=async function(){
- var r=await sb.from('x1_profiles').update({pix_key:$('#mepix').value.trim()||null}).eq('id',me.id);
- if(r.error)return toast(r.error.message,true);
- profile.pix_key=$('#mepix').value.trim();toast('Chave salva');$('#dme').close();
-};
 
 /* ===== Resultado enviado pelo jogador ===== */
 var resCtx=null;
@@ -438,17 +408,15 @@ async function load(){
  var rows=r.data||[],ids=[];
  rows.forEach(function(c){ids.push(c.creator_id);if(c.opponent_id)ids.push(c.opponent_id)});
  await fetchNames(ids);
- pays={};myrep={};
+ myrep={};
  if(me){
-  var p=await sb.from('x1_payments').select('*').eq('user_id',me.id);
-  (p.data||[]).forEach(function(x){pays[x.kind+':'+x.ref_id]=x.status});
   var q=await sb.from('x1_match_reports').select('challenge_id').eq('reporter_id',me.id);
   (q.data||[]).forEach(function(x){myrep[x.challenge_id]=1});
  }
  renderOpen(rows);renderMine(rows);
  await loadTournaments();
  await renderPanel(rows);
- loadResults();loadRanking();loadBalance();
+ loadResults();loadRanking();
 }
 function renderOpen(rows){
  var l=$('#lista');l.textContent='';
@@ -458,7 +426,7 @@ function renderOpen(rows){
   var mine=me&&c.creator_id===me.id;
   var row=mk('div','row'+(mine?' me':'')),a=mk('div');
   a.appendChild(mk('div','who',nm(c.creator_id)));
-  a.appendChild(mk('div','meta',c.platform+' · '+when(c.scheduled_at)+' · inscrição '+money(c.entry_cents)));
+  a.appendChild(mk('div','meta',c.platform+' · '+when(c.scheduled_at)));
   row.appendChild(a);
   var b=mk('button','btn'+(mine?' ghost':''),mine?'Cancelar desafio':'Aceitar desafio');
   b.onclick=async function(){
@@ -467,7 +435,7 @@ function renderOpen(rows){
    b.disabled=true;
    var x=await sb.rpc(mine?'x1_cancel_challenge':'x1_accept_challenge',{p_id:c.id});
    if(x.error){b.disabled=false;return toast(x.error.message,true)}
-   toast(mine?'Desafio cancelado':'Desafio aceito. Agora pague a inscrição em Meus jogos.');load();
+   toast(mine?'Desafio cancelado':'Desafio aceito. Veja em Meus jogos.');load();
   };
   row.appendChild(b);l.appendChild(row);
  });
@@ -480,13 +448,9 @@ function renderMine(rows){
   var other=c.creator_id===me.id?c.opponent_id:c.creator_id;
   var row=mk('div','row me'),a=mk('div');
   a.appendChild(mk('div','who','x1 contra '+nm(other)));
-  a.appendChild(mk('div','meta',c.platform+' · '+when(c.scheduled_at)+' · '+money(c.entry_cents)+' · '+(STATUS[c.status]||c.status)));
+  a.appendChild(mk('div','meta',c.platform+' · '+when(c.scheduled_at)+' · '+(STATUS[c.status]||c.status)));
   row.appendChild(a);
-  var ps=pays['challenge:'+c.id];
-  if(c.status==='accepted'){
-   if(!ps||ps==='rejected'){var b=mk('button','btn',ps==='rejected'?'Pagamento recusado: pagar de novo':'Pagar inscrição');b.onclick=function(){openPay('challenge',c.id,c.entry_cents)};row.appendChild(b)}
-   else row.appendChild(mk('span','meta',ps==='reported'?'Pagamento em análise':'Pagamento confirmado, aguardando o adversário'));
-  }else if(c.status==='paid'||c.status==='played'){
+  if(c.status==='paid'||c.status==='played'){
    if(!myrep[c.id]){var r=mk('button','btn gold','Informar resultado');r.onclick=function(){openRes(c,other)};row.appendChild(r)}
    else row.appendChild(mk('span','meta','Você já informou o resultado'));
   }
@@ -503,7 +467,7 @@ async function loadResults(){
  rows.forEach(function(c){
   var row=mk('div','row'),d=mk('div');
   d.appendChild(mk('div','who',nm(c.creator_id)+' '+c.creator_score+' x '+c.opponent_score+' '+nm(c.opponent_id)));
-  d.appendChild(mk('div','meta',c.winner_id?'Vencedor: '+nm(c.winner_id):'Empate (inscrições devolvidas)'));
+  d.appendChild(mk('div','meta',c.winner_id?'Vencedor: '+nm(c.winner_id):'Empate'));
   row.appendChild(d);l.appendChild(row);
  });
 }
@@ -527,23 +491,19 @@ async function loadTournaments(){
   var mine=me?entries.filter(function(x){return x.tournament_id===t.id&&x.user_id===me.id})[0]:null;
   var c=mk('div','card');c.appendChild(mk('h3','',t.name));
   c.appendChild(mk('div','meta','Mata-mata · '+t.max_players+' vagas · '+when(t.starts_at)));
-  c.appendChild(mk('div','meta','Inscrição '+money(t.entry_cents)+' · '+paid+' de '+t.max_players+' confirmados'));
+  c.appendChild(mk('div','meta','Grátis · '+paid+' de '+t.max_players+' inscritos'));
   if(t.status==='finished')c.appendChild(mk('div','meta','Campeão: '+nm(t.winner_id)));
   if(t.status==='open'){
    var b;
-   if(mine&&mine.paid){b=mk('button','btn ghost','Inscrição confirmada');b.disabled=true}
-   else if(mine){
-    var ps=pays['tournament:'+t.id];
-    if(ps==='reported'){b=mk('button','btn ghost','Pagamento em análise');b.disabled=true}
-    else{b=mk('button','btn',ps==='rejected'?'Pagamento recusado: pagar de novo':'Pagar inscrição');b.onclick=function(){openPay('tournament',t.id,t.entry_cents)}}
-   }else{
-    b=mk('button','btn','Inscrever-se por '+money(t.entry_cents));
+   if(mine){b=mk('button','btn ghost','Inscrito');b.disabled=true}
+   else{
+    b=mk('button','btn','Inscrever-se grátis');
     b.onclick=async function(){
      if(!me)return toast('Entre com Discord primeiro',true);
      if(!profile)return $('#dprof').showModal();
      var x=await sb.rpc('x1_join_tournament',{p_id:t.id});
      if(x.error)return toast(x.error.message,true);
-     await load();openPay('tournament',t.id,t.entry_cents);
+     toast('Inscrição confirmada');load();
     };
    }
    c.appendChild(b);
@@ -578,25 +538,7 @@ async function renderPanel(rows){
  if(ae&&ae.tagName==='INPUT'&&$('#painel').contains(ae))return;
  var owner=role==='owner';
  $('#rolebadge').textContent=owner?'· Admin principal':'· Admin';
- $('#rolesub').textContent=owner?'Você controla tudo, incluindo Pix, taxa, prêmios e a equipe.':'Você confirma pagamentos, decide resultados e cria campeonatos.';
-
- var q=await sb.from('x1_payments').select('*').eq('status','reported').order('created_at');
- var pend=q.data||[];await fetchNames(pend.map(function(x){return x.user_id}));
- var pa=$('#pa');pa.textContent='';
- if(!pend.length)pa.appendChild(mk('p','meta','Nenhum pagamento aguardando confirmação.'));
- pend.forEach(function(p){
-  var label='Pagamento';
-  if(p.kind==='challenge'){var c=rows.filter(function(x){return x.id===p.ref_id})[0];label='Amistoso '+(c?nm(c.creator_id)+' x '+nm(c.opponent_id):'')}
-  else{var t=tours.filter(function(x){return x.id===p.ref_id})[0];label='Campeonato '+(t?t.name:'')}
-  var row=mk('div','row'),a=mk('div');
-  a.appendChild(mk('div','who',nm(p.user_id)+' · '+money(p.amount_cents)));
-  a.appendChild(mk('div','meta',label+' · informado '+when(p.created_at)+' · confira no seu banco'));
-  row.appendChild(a);
-  var f=mk('div','ar'),ok=mk('button','btn sm','Confirmar'),no=mk('button','btn ghost sm','Recusar');
-  ok.onclick=function(){ok.disabled=no.disabled=true;act('x1_confirm_payment',{p_id:p.id},'Pagamento confirmado').then(function(x){if(!x)ok.disabled=no.disabled=false})};
-  no.onclick=function(){ok.disabled=no.disabled=true;act('x1_reject_payment',{p_id:p.id},'Pagamento recusado').then(function(x){if(!x)ok.disabled=no.disabled=false})};
-  f.appendChild(ok);f.appendChild(no);row.appendChild(f);pa.appendChild(row);
- });
+ $('#rolesub').textContent=owner?'Você controla os jogos e a equipe.':'Você decide resultados e cria campeonatos.';
 
  var pl=rows.filter(function(c){return c.status==='paid'||c.status==='played'||c.status==='disputed'});
  var reps={};
@@ -678,25 +620,7 @@ async function renderPanel(rows){
  });
 
  $('#ownerbox').hidden=!owner;
- if(owner){loadAdmins();loadOwed();
-  $('#cpk').value=cfg.pix_key||'';$('#cpn').value=cfg.pix_name||'';$('#cpc').value=cfg.pix_city||'';$('#cfe').value=cfg.fee_percent||'10';}
-}
-async function loadOwed(){
- var r=await sb.rpc('x1_list_owed');var l=$('#powed');l.textContent='';
- if(r.error)return l.appendChild(mk('p','meta',r.error.message));
- if(!(r.data||[]).length)l.appendChild(mk('p','meta','Nenhum prêmio pendente.'));
- (r.data||[]).forEach(function(o){
-  var row=mk('div','row'),d=mk('div');
-  d.appendChild(mk('div','who',o.gamertag+' · '+money(o.owed_cents)));
-  d.appendChild(mk('div','meta','Chave Pix: '+(o.pix_key||'ainda não cadastrou')));
-  row.appendChild(d);
-  var b=mk('button','btn sm','Marcar como pago');
-  b.onclick=function(){
-   if(!confirm('Confirma que você já enviou '+money(o.owed_cents)+' por Pix para '+o.gamertag+'?'))return;
-   b.disabled=true;act('x1_register_payout',{p_user:o.user_id,p_cents:o.owed_cents},'Pagamento registrado').then(function(x){if(!x)b.disabled=false});
-  };
-  row.appendChild(b);l.appendChild(row);
- });
+ if(owner)loadAdmins();
 }
 async function loadAdmins(){
  var r=await sb.rpc('x1_list_admins');var l=$('#padm');l.textContent='';
@@ -716,19 +640,9 @@ async function loadAdmins(){
 }
 $('#ftor').addEventListener('submit',async function(e){
  e.preventDefault();
- var x=await sb.rpc('x1_create_tournament',{p_name:$('#tn').value,p_format:'knockout',p_max:parseInt($('#tm').value,10),p_entry:parseInt($('#te').value,10),p_starts:new Date($('#ts').value).toISOString()});
+ var x=await sb.rpc('x1_create_tournament',{p_name:$('#tn').value,p_format:'knockout',p_max:parseInt($('#tm').value,10),p_entry:200,p_starts:new Date($('#ts').value).toISOString()});
  if(x.error)return toast(x.error.message,true);
  toast('Campeonato criado');$('#ftor').reset();load();
-});
-$('#fcfg').addEventListener('submit',async function(e){
- e.preventDefault();
- var kv=[['pix_key',$('#cpk').value],['pix_name',$('#cpn').value],['pix_city',$('#cpc').value],['fee_percent',$('#cfe').value]];
- for(var i=0;i<kv.length;i++){
-  var x=await sb.rpc('x1_set_setting',{p_key:kv[i][0],p_value:kv[i][1]});
-  if(x.error)return toast(x.error.message,true);
-  cfg[kv[i][0]]=kv[i][1].trim();
- }
- toast('Configurações salvas');
 });
 $('#fadm').addEventListener('submit',async function(e){
  e.preventDefault();
@@ -748,7 +662,7 @@ $('#fban').addEventListener('submit',async function(e){
 (function(){
  var links=document.querySelectorAll('nav a,.tabbar a');
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'});
- ['desafios','campeonatos','ranking','como','painel'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
+ ['desafios','campeonatos','sorteio','ranking','como','painel'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
 })();
 </script>
 </body>
