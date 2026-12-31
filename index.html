@@ -39,6 +39,7 @@ textarea{width:100%;box-sizing:border-box}.sc{width:64px}.j{padding:8px 0;border
 <script>
 var sb=supabase.createClient('https://fmfvauthwmeaxecrxngy.supabase.co','sb_publishable_eZfrl5GYhC54DWSksLNdRQ_Y4DtEIFQ');
 var $=function(s){return document.querySelector(s)},me=null,perfil=null,dono=false,nomes={},discs={};
+var TS='Times sorteados';
 var FMT={mata:'Mata-mata',liga:'Pontos corridos',liga2:'Ida e volta',grupos:'Grupos + mata-mata'};
 function mk(t,x,p,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;if(p)p.appendChild(e);return e}
 function msg(t){$('#msg').textContent=t||''}
@@ -72,7 +73,8 @@ async function gravar(c){var r=await sb.from('pa_camp').update({status:c.status,
 
 function desenhar(c){var d=mk('div',null,$('#camp'),'card');mk('h3',c.nome,d);
  mk('div',FMT[c.formato]+' · '+c.jogadores.length+'/'+c.vagas+' jogadores · '+{fechado:'inscrições fechadas',aberto:'inscrições abertas',andamento:'em andamento',fim:'encerrado'}[c.status],d);
- var rg=mk('details',null,d);mk('summary','Regras',rg);Object.entries(c.regras||{}).forEach(function(e){if(e[1])mk('div',e[0]+': '+e[1],rg,'j').style.whiteSpace='pre-wrap'});
+ var rg=mk('details',null,d);mk('summary','Regras',rg);Object.entries(c.regras||{}).forEach(function(e){if(e[1]&&e[0]!==TS)mk('div',e[0]+': '+e[1],rg,'j').style.whiteSpace='pre-wrap'});
+ if((c.regras||{})[TS]){var ts=mk('details',null,d);mk('summary',TS,ts);mk('div',c.regras[TS],ts,'j').style.whiteSpace='pre-wrap'}
  if(c.status==='aberto'||c.status==='fechado'){c.jogadores.forEach(function(i,k){mk('div',(k+1)+'. '+nm(i)+(discs[i]?' · Discord: '+discs[i]:''),d,'j')});
   if(dono&&c.jogadores.length<c.vagas)mk('button',c.status==='aberto'?'Fechar inscrições':'Abrir inscrições',d).onclick=async function(){var r=await sb.from('pa_camp').update({status:c.status==='aberto'?'fechado':'aberto'}).eq('id',c.id);msg(r.error&&r.error.message);load()};
   if(!me&&c.status==='aberto')mk('p','Entre com o Discord para se inscrever.',d);
@@ -126,10 +128,19 @@ var camps=[];
 function listarCamps(d){var v=$('#sc').value;camps=d.filter(function(c){return c.jogadores.length>=4});$('#sc').textContent='';
  mk('option',camps.length?'Escolha o campeonato':'Nenhum campeonato com 4 ou mais inscritos',$('#sc')).value='';
  camps.forEach(function(c){mk('option',c.nome+' ('+c.jogadores.length+' inscritos)',$('#sc')).value=c.id});
- if(camps.some(function(c){return String(c.id)===v}))$('#sc').value=v}
-$('#sc').onchange=function(){$('#sres').textContent=''};
-$('#sgo').onclick=function(){$('#sres').textContent='';msg('');var c=camps.find(function(c){return String(c.id)===$('#sc').value}),f=filtrados();
+ if(camps.some(function(c){return String(c.id)===v}))$('#sc').value=v;salvo()}
+function salvo(){var c=camps.find(function(c){return String(c.id)===$('#sc').value});$('#sres').textContent='';$('#sgo').hidden=!dono;
+ if(c)mk('div',(c.regras||{})[TS]||'Times ainda não sorteados.',$('#sres'),'j').style.whiteSpace='pre-wrap'}
+$('#sc').onchange=salvo;
+$('#sgo').onclick=async function(){msg('');var c=camps.find(function(c){return String(c.id)===$('#sc').value}),f=filtrados();
  if(!c)return msg('Escolha um campeonato com pelo menos 4 inscritos');
  if(c.jogadores.length>f.length)return msg('Há só '+f.length+' times nesse filtro para '+c.jogadores.length+' inscritos');
- c.jogadores.forEach(function(i){var x=f.splice(Math.floor(Math.random()*f.length),1)[0];mk('div',nm(i)+': '+x.n+' ('+est(x)+')',$('#sres'),'j')})};
+ if((c.regras||{})[TS]&&!confirm('Este campeonato já tem times sorteados. Sortear de novo?'))return;
+ var txt=c.jogadores.map(function(i){var x=f.splice(Math.floor(Math.random()*f.length),1)[0];return nm(i)+': '+x.n+' ('+est(x)+')'}).join('\n');
+ var regras=Object.assign({},c.regras);regras[TS]=txt;
+ var u=await sb.from('pa_camp').update({regras:regras}).eq('id',c.id).select('id');
+ if(u.error||!u.data.length)return msg('Não foi possível salvar o sorteio: '+(u.error?u.error.message:'sem permissão no banco'));
+ load()};
+sb.auth.onAuthStateChange(function(e,s){setTimeout(function(){sessao(s)},0)});
+var erroLogin=new URLSearchParams(location.hash.slice(1)||location.search).get('error_description');if(erroLogin)msg('Erro no login: '+erroLogin);
 </script></body></html>
