@@ -26,11 +26,11 @@ textarea{width:100%;box-sizing:border-box}.sc{width:64px}.j{padding:8px 0;border
 <select id="st"><option value="c">Clubes</option><option value="n">Seleções</option></select>
 <select id="sg"><option value="m">Masculino</option><option value="f">Feminino</option></select>
 <select id="se"><option value="">Todas as estrelas</option></select></div>
-<p><textarea id="sj" rows="4" placeholder="Jogadores, um por linha"></textarea></p><button class="go" id="sgo">Sortear</button><div id="sres"></div></div>
+<p><select id="sc"></select></p><button class="go" id="sgo">Sortear</button><div id="sres"></div></div>
 <details class="card"><summary>Ver times por estrelas</summary><div id="slist"></div></details>
 <details class="card"><summary>Importar mais clubes</summary><p>Cole a tabela de times (nome e nota em cada linha). Fica salvo neste navegador.</p><textarea id="imp" rows="5"></textarea><button id="bimp">Importar</button></details></section>
 <section id="adm" hidden><div class="card l"><input id="tn" placeholder="Nome do campeonato" maxlength="40">
-<select id="tv"><option>6</option><option>8</option><option>10</option><option>12</option><option selected>16</option><option>32</option></select>
+<select id="tv"><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option><option>12</option><option selected>16</option><option>32</option></select>
 <select id="tf"><option value="mata">Mata-mata</option><option value="liga">Pontos corridos (turno)</option><option value="liga2">Pontos corridos (ida e volta)</option><option value="grupos">Grupos + mata-mata</option></select>
 <h3 style="width:100%">Regras</h3><label>Tempo de cada tempo<br><select id="rt"><option>4 minutos</option><option>5 minutos</option><option>6 minutos</option><option>8 minutos</option><option>10 minutos</option></select></label><label>Times<br><select id="re"><option>Clubes</option><option>Seleções</option><option>Clubes ou seleções</option></select></label><label>Categoria<br><select id="rc"><option>Masculino</option><option>Feminino</option><option>Livre</option></select></label><label>Estrelas<br><select id="rs"><option>Livre</option><option>Somente 5 estrelas</option><option>Até 4,5 estrelas</option><option>Até 4 estrelas</option></select></label><label>Escolha do time<br><select id="rm"><option>Livre</option><option>Por sorteio</option><option>Sem repetir time</option></select></label><textarea id="rx" rows="4" maxlength="1000" placeholder="Outras regras: prazo dos jogos, queda de conexão, W.O., prints do placar…"></textarea><button class="go" id="criar">Criar campeonato</button></div></section>
 </main>
@@ -54,7 +54,7 @@ function chave(ids,r){var tam=1;while(tam<ids.length)tam*=2;var f=tam-ids.length
 function gerar(c){var ids=c.jogadores.slice().sort(function(){return Math.random()-.5});
  if(c.formato==='mata')return chave(ids,1);
  if(c.formato!=='grupos')return rodizio(ids,'L',c.formato==='liga2');
- var q=c.vagas>16?8:c.vagas>12?4:2,o=[];
+ var q=ids.length>16?8:ids.length>12?4:2,o=[];
  for(var g=0;g<q;g++)o=o.concat(rodizio(ids.filter(function(_,i){return i%q===g}),String.fromCharCode(65+g)));return o}
 function tabela(js){var t={};js.forEach(function(j){[j.a,j.b].forEach(function(i){t[i]=t[i]||{id:i,p:0,j:0,v:0,s:0,g:0}})});
  js.forEach(function(j){if(j.x==null)return;[[j.a,j.x,j.y],[j.b,j.y,j.x]].forEach(function(l){var e=t[l[0]];e.j++;e.s+=l[1]-l[2];e.g+=l[1];if(l[1]>l[2]){e.p+=3;e.v++}else if(l[1]===l[2])e.p++})});
@@ -77,7 +77,7 @@ function desenhar(c){var d=mk('div',null,$('#camp'),'card');mk('h3',c.nome,d);
   if(dono&&c.jogadores.length<c.vagas)mk('button',c.status==='aberto'?'Fechar inscrições':'Abrir inscrições',d).onclick=async function(){var r=await sb.from('pa_camp').update({status:c.status==='aberto'?'fechado':'aberto'}).eq('id',c.id);msg(r.error&&r.error.message);load()};
   if(!me&&c.status==='aberto')mk('p','Entre com o Discord para se inscrever.',d);
   if(c.status==='aberto'&&perfil&&c.jogadores.indexOf(me.id)<0&&c.jogadores.length<c.vagas)mk('button','Inscrever-se',d,'go').onclick=async function(){var r=await sb.rpc('pa_entrar',{p_id:c.id});msg(r.error&&r.error.message);load()};
-  if(dono&&c.jogadores.length===c.vagas)mk('button','Sortear confrontos',d,'go').onclick=function(){c.jogos=gerar(c);c.status='andamento';gravar(c)};
+  if(dono&&c.jogadores.length>=4)mk('button','Sortear confrontos',d,'go').onclick=function(){if(c.jogadores.length<c.vagas&&!confirm('Há '+c.jogadores.length+' de '+c.vagas+' inscritos. Sortear assim mesmo e encerrar as inscrições?'))return;c.jogos=gerar(c);c.status='andamento';gravar(c)};
   return}
  var det=mk('details',null,d);mk('summary','Jogos e classificação',det);
  [...new Set(c.jogos.filter(function(j){return j.g!=='M'}).map(function(j){return j.g}))].sort().forEach(function(g){
@@ -94,6 +94,7 @@ function desenhar(c){var d=mk('div',null,$('#camp'),'card');mk('h3',c.nome,d);
 async function load(){var r=await sb.from('pa_camp').select('*').order('criado',{ascending:false});if(r.error)return msg(r.error.message);
  var ids=r.data.flatMap(function(c){return c.jogadores});
  if(ids.length){var p=await sb.from('x1_profiles').select('id,gamertag,discord').in('id',ids);if(p.error)p=await sb.from('x1_profiles').select('id,gamertag').in('id',ids);(p.data||[]).forEach(function(x){nomes[x.id]=x.gamertag;discs[x.id]=x.discord})}
+ listarCamps(r.data);
  $('#camp').textContent='';if(!r.data.length)mk('p','Nenhum campeonato ainda.',$('#camp'));r.data.forEach(desenhar)}
 async function sessao(s){me=s?s.user:null;perfil=null;dono=false;
  if(me){perfil=(await sb.from('x1_profiles').select('*').eq('id',me.id).maybeSingle()).data;dono=(await sb.rpc('x1_my_role')).data==='owner'}
@@ -121,8 +122,14 @@ function listar(){$('#slist').textContent='';var f=filtrados();mk('p',f.length+'
 ['5','4.5','4','3.5','3','2.5','2'].forEach(function(v){mk('option',v,$('#se')).value=v});
 ['#st','#sg','#se'].forEach(function(i){$(i).onchange=listar});listar();
 $('#bimp').onclick=function(){var a=TIMES.length,v=$('#imp').value;lerImport(v);try{localStorage.setItem('pa_times',(localStorage.getItem('pa_times')||'')+'\n'+v)}catch(e){}listar();msg((TIMES.length-a)+' clubes importados')};
-$('#sgo').onclick=function(){var j=$('#sj').value.split('\n').map(function(n){return n.trim()}).filter(Boolean),f=filtrados();$('#sres').textContent='';
- if(!j.length||j.length>f.length)return msg('Confira os nomes: há '+f.length+' times nesse filtro');
- j.forEach(function(n){var x=f.splice(Math.floor(Math.random()*f.length),1)[0];mk('div',n+': '+x.n+' ('+est(x)+')',$('#sres'),'j')})};
-sb.auth.onAuthStateChange(function(e,s){setTimeout(function(){sessao(s)},0)});
+var camps=[];
+function listarCamps(d){var v=$('#sc').value;camps=d.filter(function(c){return c.jogadores.length>=4});$('#sc').textContent='';
+ mk('option',camps.length?'Escolha o campeonato':'Nenhum campeonato com 4 ou mais inscritos',$('#sc')).value='';
+ camps.forEach(function(c){mk('option',c.nome+' ('+c.jogadores.length+' inscritos)',$('#sc')).value=c.id});
+ if(camps.some(function(c){return String(c.id)===v}))$('#sc').value=v}
+$('#sc').onchange=function(){$('#sres').textContent=''};
+$('#sgo').onclick=function(){$('#sres').textContent='';msg('');var c=camps.find(function(c){return String(c.id)===$('#sc').value}),f=filtrados();
+ if(!c)return msg('Escolha um campeonato com pelo menos 4 inscritos');
+ if(c.jogadores.length>f.length)return msg('Há só '+f.length+' times nesse filtro para '+c.jogadores.length+' inscritos');
+ c.jogadores.forEach(function(i){var x=f.splice(Math.floor(Math.random()*f.length),1)[0];mk('div',nm(i)+': '+x.n+' ('+est(x)+')',$('#sres'),'j')})};
 </script></body></html>
