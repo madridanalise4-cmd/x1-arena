@@ -69,6 +69,18 @@ function avancar(c){var js=c.jogos;if(js.some(function(j){return j.b&&j.x==null}
  var gs=[...new Set(js.map(function(j){return j.g}))].sort().map(function(g){return tabela(js.filter(function(j){return j.g===g}))}),p=[],s=[];
  for(var i=0;i<gs.length;i+=2){p.push(gs[i][0].id,gs[i+1][1].id);s.push(gs[i+1][0].id,gs[i][1].id)}
  c.jogos=js.concat(chave(p.concat(s),Math.max.apply(null,js.map(function(j){return j.r}))+1))}
+function fase(n){return n===1?'Final':n===2?'Semifinal':n===4?'Quartas de final':n===8?'Oitavas de final':n+' avos de final'}
+function proximas(c){var m=c.jogos.filter(function(j){return j.g==='M'}),ant=[],o=[];
+ function quem(j,i,n){if(!j.b)return nm(j.a);if(j.x!=null)return nm(venc(j));return 'Vencedor '+fase(n)+(n>1?' '+(i+1):'')}
+ if(m.length){var u=Math.max.apply(null,m.map(function(j){return j.r})),l=m.filter(function(j){return j.r===u});ant=l.map(function(j,i){return quem(j,i,l.length)})}
+ else{if(c.formato!=='grupos')return o;
+  var g=[...new Set(c.jogos.map(function(j){return j.g}))].sort(),p=[],s=[];
+  for(var i=0;i<g.length;i+=2){p.push('1º Grupo '+g[i],'2º Grupo '+g[i+1]);s.push('1º Grupo '+g[i+1],'2º Grupo '+g[i])}
+  var t=p.concat(s),n=t.length/2,jg=[];for(var k=0;k<t.length;k+=2)jg.push(t[k]+' x '+t[k+1]);o.push({nome:fase(n),jogos:jg});
+  ant=jg.map(function(_,i){return 'Vencedor '+fase(n)+(n>1?' '+(i+1):'')})}
+ while(ant.length>1){var q=ant.length/2,a=[];for(var h=0;h<ant.length;h+=2)a.push(ant[h]+' x '+ant[h+1]);o.push({nome:fase(q),jogos:a});
+  ant=a.map(function(_,i){return 'Vencedor '+fase(q)+(q>1?' '+(i+1):'')})}
+ return o}
 async function gravar(c){var r=await sb.from('pa_camp').update({status:c.status,jogos:c.jogos}).eq('id',c.id);msg(r.error&&r.error.message);load()}
 
 function desenhar(c){var d=mk('div',null,$('#camp'),'card');mk('h3',c.nome,d);
@@ -81,17 +93,18 @@ function desenhar(c){var d=mk('div',null,$('#camp'),'card');mk('h3',c.nome,d);
   if(c.status==='aberto'&&perfil&&c.jogadores.indexOf(me.id)<0&&c.jogadores.length<c.vagas)mk('button','Inscrever-se',d,'go').onclick=async function(){var r=await sb.rpc('pa_entrar',{p_id:c.id});msg(r.error&&r.error.message);load()};
   if(dono&&c.jogadores.length>=4)mk('button','Sortear confrontos',d,'go').onclick=function(){if(c.jogadores.length<c.vagas&&!confirm('Há '+c.jogadores.length+' de '+c.vagas+' inscritos. Sortear assim mesmo e encerrar as inscrições?'))return;c.jogos=gerar(c);c.status='andamento';gravar(c)};
   return}
- var det=mk('details',null,d);mk('summary','Jogos e classificação',det);
+ var det=mk('details',null,d);det.open=c.status==='andamento';mk('summary','Jogos e classificação',det);
  [...new Set(c.jogos.filter(function(j){return j.g!=='M'}).map(function(j){return j.g}))].sort().forEach(function(g){
   mk('h4',g==='L'?'Classificação':'Grupo '+g,det);var t=mk('table',null,mk('div',null,det,'x'));
   [['Jogador','Pts','J','V','SG']].concat(tabela(c.jogos.filter(function(j){return j.g===g})).map(function(e){return[nm(e.id),e.p,e.j,e.v,e.s]})).forEach(function(l){var tr=mk('tr',null,t);l.forEach(function(v){mk('td',v,tr)})})});
  var ult=Math.max.apply(null,c.jogos.map(function(j){return j.r}));
- c.jogos.forEach(function(j){var l=mk('div',null,det,'j'),f=j.g==='M'?'Mata-mata '+j.r:(j.g==='L'?'':'Grupo '+j.g+' ')+'Rodada '+j.r;
+ c.jogos.forEach(function(j){var l=mk('div',null,det,'j'),f=j.g==='M'?fase(c.jogos.filter(function(k){return k.g==='M'&&k.r===j.r}).length):(j.g==='L'?'':'Grupo '+j.g+' ')+'Rodada '+j.r;
   mk('span',f+': '+nm(j.a)+(j.x!=null?' '+j.x+' x '+j.y+' ':' x ')+nm(j.b)+' ',l);
   var temMata=c.jogos.some(function(k){return k.g==='M'});
   if(dono&&j.b&&(temMata?j.g==='M'&&j.r===ult:true)&&(c.status==='andamento'||(c.formato!=='mata'&&c.formato!=='grupos'))){
    var a=mk('input',null,l,'sc'),b=mk('input',null,l,'sc');a.type=b.type='number';a.min=b.min=0;
    mk('button','Salvar',l).onclick=function(){var x=+a.value,y=+b.value;if(a.value===''||b.value==='')return msg('Informe os dois placares');if(j.g==='M'&&x===y)return msg('No mata-mata precisa ter vencedor (inclua os pênaltis)');j.x=x;j.y=y;avancar(c);gravar(c)}}});
+ proximas(c).forEach(function(p){mk('h4',p.nome,det);p.jogos.forEach(function(t){mk('div',t,det,'j')})});
  if(c.status==='fim'){var m=c.jogos.filter(function(j){return j.g==='M'}),w=m.length?venc(m[m.length-1]):tabela(c.jogos)[0].id;mk('b','Campeão: '+nm(w),d)}}
 async function load(){var r=await sb.from('pa_camp').select('*').order('criado',{ascending:false});if(r.error)return msg(r.error.message);
  var ids=r.data.flatMap(function(c){return c.jogadores});
